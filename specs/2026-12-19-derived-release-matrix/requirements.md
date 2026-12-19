@@ -21,7 +21,9 @@ frozen at the versions they were attested at.
 - Freeze all existing compatibility sets at their attested versions and drop
   repeated pin-refresh notes.
 - Add `.github/workflows/release-intake.yml`: manual and daily scheduled
-  regeneration that opens an auto-merging PR when derived files change.
+  regeneration that opens a PR when Actions PR creation is enabled (or falls
+  back to pushing the validated derived commit directly to `main` when
+  disabled by organization policy).
 - Add the no-secret platform dispatch line to the inference release
   publication script.
 

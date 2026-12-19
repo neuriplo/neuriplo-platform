@@ -43,9 +43,11 @@ real releases and blurred attested claims with current facts.
 - Compatibility sets are frozen at the versions they were attested at and are
   validated against the owning repository tags rather than current releases.
 - `.github/workflows/release-intake.yml` runs manually and daily, verifies the
-  result, and opens or updates an auto-merge PR when facts change. Sibling
-  release scripts can dispatch it with their existing `gh` login, with no new
-  secret.
+  result, and opens or updates a PR (merging or auto-merging it) when Actions
+  PR creation is permitted, falling back to pushing the validated derived
+  commit directly to `main` when organization policy disables Actions PR
+  creation. Sibling release scripts can dispatch it with their existing `gh`
+  login, with no new secret.
 
 ## Consequences
 

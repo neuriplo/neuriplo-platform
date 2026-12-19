@@ -85,7 +85,7 @@ repositories:
     owner: operator-ui-layer
     visibility: public
     version: wip
-    ref: db77010991e7c7dd53a8148649ac5bf24432d3e3
+    ref: d8f56f0088b6171d820f2180e6c5842c6e7f1136
     source: branch:master
   neuriplo-kserve-client:
     owner: kserve-protocol-client-layer
@@ -106,7 +106,7 @@ repositories:
     owner: tracking-application-layer
     visibility: public
     version: wip
-    ref: 1c62d49ffea4059c799a13b8a18dbf6969885ec2
+    ref: fb6eb7012d7694ae2a4c65955647c2429c0d98ff
     source: branch:master
     depends_on:
       neuriplo-tasks: v0.8.5

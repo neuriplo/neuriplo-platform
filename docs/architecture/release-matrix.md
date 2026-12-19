@@ -12,10 +12,10 @@ edit this file manually.
 | neuriplo | neuriplo | `v0.11.4` | `097d2f68` | `nert v0.2.0` |
 | nert | neuriplo | `v0.2.0` | `a5d42608` | - |
 | neuriplo-infer | neuriplo | `v0.13.0` | `c01e3146` | `neuriplo-tasks v0.9.0`, `neuriplo v0.11.4`, `neuriplo-kserve-client v0.4.0`, `videocapture v0.6.1` |
-| neuriplo-ui | neuriplo | branch `master` | `db770109` | - |
+| neuriplo-ui | neuriplo | branch `master` | `d8f56f00` | - |
 | neuriplo-kserve-client | neuriplo | `v0.4.0` | `b9b154db` | - |
 | neuriplo-kserve-runtime | neuriplo | `v0.4.0` | `db0faa72` | `neuriplo-tasks v0.8.2`, `neuriplo v0.10.0` |
-| neuriplo-track | neuriplo | branch `master` | `1c62d49f` | `neuriplo-tasks v0.8.5`, `neuriplo v0.11.3` |
+| neuriplo-track | neuriplo | branch `master` | `fb6eb701` | `neuriplo-tasks v0.8.5`, `neuriplo v0.11.3` |
 | videocapture | olibartfast | `v0.6.1` | `9429bc6b` | - |
 
 ## Who Builds Against What
