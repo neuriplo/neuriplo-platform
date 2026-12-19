@@ -23,6 +23,13 @@
 - Add MkDocs documentation staging script, config, and Pages workflow.
 - Create the organization roadmap project from `specs/roadmap.md`.
 
+## Task Group 4: Repository Hygiene And Sibling Build References
+
+- Add MIT license to `neuriplo-platform`, `neuriplo-kserve-runtime`, and `neuriplo-ui`.
+- Set repository descriptions and topics across the organization.
+- Add shared community health files to `neuriplo/.github`.
+- Open owning-repository PRs for GHCR image paths, CMake `GIT_REPOSITORY` URLs, Dockerfiles, release scripts, and CI helpers that still use `olibartfast`.
+
 ## Verification
 
 - Run `scripts/check_platform.py`.

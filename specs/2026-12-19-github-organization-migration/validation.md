@@ -17,6 +17,8 @@
 - The GitHub Pages workflow succeeds and
   `https://neuriplo.github.io/neuriplo-platform/` returns HTTP 200.
 - The organization roadmap project exists and lists the roadmap candidates.
+- Sibling repositories have PRs for GHCR and build/CI URL updates and MIT license additions where missing.
+- Every organization repository has a description and topics.
 
 ## Definition of Done
 

@@ -21,11 +21,13 @@ published documentation site, and roadmap project.
 - `neuriplo/.github` carries the organization profile README.
 - `neuriplo-platform` builds and publishes a MkDocs Material documentation
   site through GitHub Pages Actions.
+- Sibling repository build, CI, script, and container image references move to the `neuriplo` organization through owning-repository PRs.
+- Licensing, repository descriptions/topics, and shared `.github` community health files are aligned across the organization.
 - An organization GitHub Project tracks the platform roadmap candidates.
 
 ## Out of Scope
 
-- Moving `videocapture`, `tritonic`, or `neuriplo-track`.
+- Moving `videocapture` or `tritonic`.
 - Changing runtime, backend, or serving implementation code in sibling
   repositories.
 - Rewriting historical evidence narratives or dated milestone packets.
