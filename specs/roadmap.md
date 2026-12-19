@@ -82,6 +82,12 @@ closes. Nothing below is committed until it has a dated directory.
    with write allowlists from [`ops/CLUSTER_MAP.yaml`](../ops/CLUSTER_MAP.yaml),
    and move the `coordination/` inbox to a handoff-packet shape. Both were
    deferred out of the current packet.
+9. **Compatibility matrix refresh.** Current `versions.yaml` pins lag the
+   latest releases (`neuriplo-tasks` v0.9.0, `neuriplo` v0.11.4,
+   `neuriplo-infer` v0.13.0), and `neuriplo-kserve-runtime` still pins
+   `neuriplo` v0.10.0 and `neuriplo-tasks` v0.8.2. Refresh the pins, re-attest
+   or explicitly mark existing evidence historical, and consolidate repeated
+   pin-refresh notes into one changelog.
 
 ## Later
 
