@@ -73,12 +73,12 @@ repositories:
   neuriplo-infer:
     owner: local-application-layer
     visibility: public
-    version: v0.13.0
-    ref: c01e31461aec1c94332c0fb8518cb60315bcd37a
+    version: v0.13.1
+    ref: b79408928263cfff6f8dd1b1d8b15e5cba50f1df
     source: tag
     depends_on:
       neuriplo-tasks: v0.9.0
-      neuriplo: v0.11.4
+      neuriplo: v0.11.5
       neuriplo-kserve-client: v0.4.0
       videocapture: v0.6.1
   neuriplo-ui:
