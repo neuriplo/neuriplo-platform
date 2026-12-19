@@ -59,8 +59,8 @@ repositories:
   neuriplo:
     owner: backend-abstraction-layer
     visibility: public
-    version: v0.11.4
-    ref: 097d2f68fdc3edd2c9da96ac456fe423759f3a36
+    version: v0.11.5
+    ref: b0fa9ae3e95d8bc15d44210af1f8f3519e6798d8
     source: tag
     depends_on:
       nert: v0.2.0
