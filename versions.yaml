@@ -96,8 +96,8 @@ repositories:
   neuriplo-kserve-runtime:
     owner: serving-runtime-layer
     visibility: public
-    version: v0.4.0
-    ref: db0faa728c13a8ea59f9b3c97feddbdaf0a26596
+    version: v0.4.1
+    ref: fe8bb853097dea297369ba74767c698e16885349
     source: tag
     depends_on:
       neuriplo-tasks: v0.8.2
