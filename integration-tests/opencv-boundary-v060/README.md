@@ -4,7 +4,7 @@ Validation status: Active compatibility set, evidence-tracked
 
 Version set: `opencv-boundary-v060` from `versions.yaml`
 
-Owning repos: [neuriplo-tasks](https://github.com/olibartfast/neuriplo-tasks), [neuriplo-infer](https://github.com/olibartfast/neuriplo-infer), [tritonic](https://github.com/olibartfast/tritonic), and [neuriplo-track](https://github.com/olibartfast/neuriplo-track)
+Owning repos: [neuriplo-tasks](https://github.com/neuriplo/neuriplo-tasks), [neuriplo-infer](https://github.com/neuriplo/neuriplo-infer), [tritonic](https://github.com/olibartfast/tritonic), and [neuriplo-track](https://github.com/neuriplo/neuriplo-track)
 
 This scenario records the migration to `neuriplo-tasks v0.6.0`, where public
 task contracts use native vision types and OpenCV interoperability is optional.

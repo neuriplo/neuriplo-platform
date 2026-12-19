@@ -7,15 +7,16 @@ platform:
   schema_version: 1
   # Canonical GitHub organization for the ecosystem repositories. The
   # compatibility report generator and ref-integrity CI resolve pinned refs
-  # against https://github.com/{github_org}/{repository}.
-  github_org: olibartfast
+  # against https://github.com/{github_org}/{repository}. Repositories that
+  # remain outside the organization declare a github_org override below.
+  github_org: neuriplo
 
 repositories:
   neuriplo-tasks:
     owner: domain-task-layer
     visibility: public
     version: v0.8.5
-    ref: aac606858c28ddab94ab04af39b190e4fd7370e0
+    ref: 95808894c27234a97f6186de0113315983b8456e
   neuriplo:
     owner: backend-abstraction-layer
     visibility: public
@@ -30,7 +31,7 @@ repositories:
     owner: local-application-layer
     visibility: public
     version: v0.11.7
-    ref: 4810ad6be3663ee75128e56676bdc4c81b1d27ff
+    ref: b90415be03ba282a352b93f8f292b3866759dc46
   neuriplo-ui:
     owner: operator-ui-layer
     visibility: public
@@ -49,6 +50,7 @@ repositories:
   videocapture:
     owner: video-io
     visibility: public
+    github_org: olibartfast
     version: v0.6.1
     ref: 9429bc6b4995e9f2b4436fcd460f16ccce3d1196
 
@@ -156,8 +158,8 @@ compatibility_sets:
       - "neuriplo-infer v0.11.2 consumes exactly these four sibling release tags; isolated builds fetched siblings from GitHub without local source overrides."
       - "OpenCV 4.6.0 and 5.0.0 each passed 179/179 local app CTest checks on the release snapshot."
       - "Release PR backend builds, KServe build matrix, and Release Validation passed; dependency-install timeout jobs passed after retry."
-      - "Release PR CI: https://github.com/olibartfast/neuriplo-infer/actions/runs/40364325126"
-      - "Release Guard: https://github.com/olibartfast/neuriplo-infer/actions/runs/40387742937"
+      - "Release PR CI: https://github.com/neuriplo/neuriplo-infer/actions/runs/40364325126"
+      - "Release Guard: https://github.com/neuriplo/neuriplo-infer/actions/runs/40387742937"
       - "Draft: these are app build/test checks, not live inference, KServe runtime/model parity, performance, or native AMD GPU evidence."
       - "The serving-runtime and standalone experimental NERT pins are unchanged; this refresh does not re-attest them."
       - "Pin refresh 2026-10-30: declarations now point at tasks v0.8.4 / neuriplo v0.11.3 / infer v0.11.6; evidence in this set was not re-run at those pins and remains historical. See infer-v0116-torchscript-contract for the current release stack."

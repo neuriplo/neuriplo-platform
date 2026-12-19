@@ -13,7 +13,7 @@ and in
 No `tpu` value is added to the client `device` configuration.
 
 The first representative is the TensorFlow ResNet-50 classifier, exported by
-[neuriplo-tasks](https://github.com/olibartfast/neuriplo-tasks). It keeps the
+[neuriplo-tasks](https://github.com/neuriplo/neuriplo-tasks). It keeps the
 existing raw-BGR/logits task contract:
 
 ```text
@@ -59,7 +59,7 @@ Before creating a TPU VM, confirm all of the following:
   `LOCAL_MODEL_DIR` at that directory.
 - One validation image is available locally. `neuriplo-tasks` does not ship an
   image; the caller supplies it.
-- The client binary is a [neuriplo-infer](https://github.com/olibartfast/neuriplo-infer)
+- The client binary is a [neuriplo-infer](https://github.com/neuriplo/neuriplo-infer)
   build with KServe client support. HTTP is required for this runbook; gRPC is
   optional.
 

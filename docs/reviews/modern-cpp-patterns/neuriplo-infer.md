@@ -2,7 +2,7 @@
 
 Reviewed on: 2026-06-03
 
-Remote: https://github.com/olibartfast/neuriplo-infer
+Remote: https://github.com/neuriplo/neuriplo-infer
 
 Reviewed ref: `develop` at `6abb233ceef16f3cbd264df8cca8d2e188c9c288`
 

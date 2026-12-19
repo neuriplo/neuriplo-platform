@@ -233,7 +233,6 @@ def build_report(
         raise SystemExit("versions.yaml: platform.github_org is required")
     repos = versions.get("repositories", {})
     set_name = target["name"]
-    url_base = f"https://github.com/{org}"
 
     # --- repository ref integrity -------------------------------------------
     repo_rows: list[dict[str, Any]] = []
@@ -242,7 +241,8 @@ def build_report(
         meta = repos.get(name, {})
         version = str(meta.get("version", ""))
         ref = str(meta.get("ref", ""))
-        url = f"{url_base}/{name}"
+        repo_org = str(meta.get("github_org") or org)
+        url = f"https://github.com/{repo_org}/{name}"
         row = {
             "name": name,
             "url": url,

@@ -3,8 +3,8 @@
 Owner: `neuriplo-platform` (contract definition); the operator of the deployed
 TPU service owns the implementation.
 
-Consumers: [`neuriplo-infer`](https://github.com/olibartfast/neuriplo-infer),
-[`neuriplo-kserve-client`](https://github.com/olibartfast/neuriplo-kserve-client),
+Consumers: [`neuriplo-infer`](https://github.com/neuriplo/neuriplo-infer),
+[`neuriplo-kserve-client`](https://github.com/neuriplo/neuriplo-kserve-client),
 operators, integration tests
 
 Status: Draft
@@ -46,7 +46,7 @@ The client owns:
 The trust boundary is the KServe V2 wire surface:
 
 - The service is an external process, outside `neuriplo-infer` and outside
-  [`neuriplo-kserve-runtime`](https://github.com/olibartfast/neuriplo-kserve-runtime).
+  [`neuriplo-kserve-runtime`](https://github.com/neuriplo/neuriplo-kserve-runtime).
   No TPU runtime or model weights are shipped by the client.
 - The client trusts only the tensor contract, health semantics, error mapping,
   and model metadata defined here.
@@ -225,7 +225,7 @@ reordered outputs violates this contract.
 - The service returns raw logits, not probabilities or class labels.
 - The client applies softmax once and computes top-k with the existing
   classification postprocessing in
-  [`neuriplo-tasks`](https://github.com/olibartfast/neuriplo-tasks).
+  [`neuriplo-tasks`](https://github.com/neuriplo/neuriplo-tasks).
 - A service that returns probabilities, top-k labels, or a different class
   count is a different model contract and must be published under a new model
   name or version.
@@ -341,7 +341,7 @@ process.
 - [task-contract.md](task-contract.md): the domain-level task interface that
   reserves serving semantics. The concrete TensorFlow classifier input/output
   behavior is owned by the `2026-11-09-tensorflow-gpu-remote-tpu` packet in
-  [`neuriplo-tasks`](https://github.com/olibartfast/neuriplo-tasks); this tensor
+  [`neuriplo-tasks`](https://github.com/neuriplo/neuriplo-tasks); this tensor
   contract mirrors that export.
 - [result-contract.md](result-contract.md): owns typed classification results
   after client-side postprocessing.

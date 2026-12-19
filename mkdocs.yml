@@ -1,0 +1,104 @@
+site_name: Neuriplo Platform
+site_description: Architecture control plane for the Neuriplo inference ecosystem
+site_url: https://neuriplo.github.io/neuriplo-platform/
+repo_url: https://github.com/neuriplo/neuriplo-platform
+repo_name: neuriplo/neuriplo-platform
+edit_uri: edit/main/
+docs_dir: build/docs-site-src
+site_dir: site
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
+
+validation:
+  omitted_files: ignore
+  absolute_links: ignore
+  unrecognized_links: info
+
+nav:
+  - Home: index.md
+  - Mission: specs/mission.md
+  - Tech Stack: specs/tech-stack.md
+  - Roadmap: specs/roadmap.md
+  - Architecture:
+      - Overview: docs/architecture/overview.md
+      - Inference Modes: docs/architecture/inference-modes.md
+      - Ownership: docs/architecture/ownership.md
+      - Dependency Policy: docs/architecture/dependency-policy.md
+      - Document Migration: docs/architecture/doc-migration.md
+      - Failure Modes: docs/architecture/failure-modes.md
+      - GPU Hardware: docs/architecture/gpu-hardware-considerations.md
+      - Heterogeneous Placement: docs/architecture/heterogeneous-placement.md
+      - Modern Patterns: docs/architecture/modern-patterns.md
+      - Production Roadmap: docs/architecture/production-roadmap.md
+  - Contracts:
+      - Index: contracts/README.md
+      - Backend: contracts/backend-contract.md
+      - Benchmarking: contracts/benchmarking-contract.md
+      - Capabilities: contracts/capabilities-contract.md
+      - Configuration: contracts/configuration-contract.md
+      - Dependency Manifest: contracts/dependency-manifest-contract.md
+      - Ensemble: contracts/ensemble-contract.md
+      - Error: contracts/error-contract.md
+      - Event: contracts/event-contract.md
+      - GPU Capability: contracts/gpu-capability-contract.md
+      - Result: contracts/result-contract.md
+      - Runtime: contracts/runtime-contract.md
+      - Scheduler Job: contracts/scheduler-job-contract.md
+      - Task: contracts/task-contract.md
+      - TPU Serving: contracts/tpu-serving-contract.md
+  - ADRs:
+      - Index: docs/adr/README.md
+      - 0001 Control Plane: docs/adr/0001-use-platform-as-architecture-control-plane.md
+      - 0002 Centralize Control Plane: docs/adr/0002-centralize-cross-repo-control-plane.md
+      - 0003 Runners In Owning Repos: docs/adr/0003-keep-runners-in-owning-repos.md
+      - 0004 Rename Vision Repos: docs/adr/0004-rename-vision-repos-to-neuriplo-tasks-infer.md
+      - 0005 Create UI Repo: docs/adr/0005-create-neuriplo-ui-repo.md
+      - 0006 Generative Serving: docs/adr/0006-generative-serving-over-openai-protocol.md
+      - 0009 GPU Serving Platform: docs/adr/0009-evolve-to-ai-infrastructure-gpu-serving-platform.md
+      - 0010 Generalize Task Domains: docs/adr/0010-generalize-task-domains.md
+      - 0011 Ensemble Serving: docs/adr/0011-ensemble-pipeline-serving.md
+      - 0012 Browser UI: docs/adr/0012-adopt-browser-neuriplo-ui.md
+      - 0013 Create Nert: docs/adr/0013-create-nert-repository.md
+      - 0013 Dependency Manager: docs/adr/0013-standalone-dependency-manager.md
+      - 0014 Generic Profiles: docs/adr/0014-generic-profiles-executor-neutral-scheduling.md
+  - Operations:
+      - Index: ops/README.md
+      - Runbooks:
+          - Bump Cross-Repo Version: ops/runbooks/bump-cross-repo-version.md
+          - CI Triage: ops/runbooks/ci-triage.md
+          - Cross-Repo API Migration: ops/runbooks/cross-repo-api-migration.md
+          - Debug Serving Failure: ops/runbooks/debug-serving-failure.md
+          - Faster Compilation: ops/runbooks/faster-compilation.md
+          - Scheduled Validation Session: ops/runbooks/scheduled-validation-session.md
+          - Slurm Backend Builds: ops/runbooks/slurm-backend-builds.md
+          - TPU Serving: ops/runbooks/tpu-serving.md
+          - VLM Task Wiring: ops/runbooks/vlm-task-wiring.md
+      - Slurm Helper: ops/slurm/README.md
+  - Reviews:
+      - Modern C++ Patterns: docs/reviews/modern-cpp-patterns/README.md
+      - neuriplo: docs/reviews/modern-cpp-patterns/neuriplo.md
+      - neuriplo-tasks: docs/reviews/modern-cpp-patterns/neuriplo-tasks.md
+      - neuriplo-infer: docs/reviews/modern-cpp-patterns/neuriplo-infer.md
+      - neuriplo-kserve-runtime: docs/reviews/modern-cpp-patterns/neuriplo-kserve-runtime.md
+      - neuriplo-platform: docs/reviews/modern-cpp-patterns/neuriplo-platform.md
+      - videocapture: docs/reviews/modern-cpp-patterns/videocapture.md
+  - Examples:
+      - Index: examples/README.md
+      - E2E Local Inference: examples/e2e-local-inference/README.md
+      - OpenAI Generative Serving: examples/openai-generative-serving/README.md
+      - RF-DETR Pose Local vs KServe: examples/rfdetr-pose-local-vs-kserve/README.md
+  - Integration Tests: integration-tests/README.md
+  - Contributing: CONTRIBUTING.md

@@ -2,7 +2,7 @@
 
 Reviewed on: 2026-06-03
 
-Remote: https://github.com/olibartfast/neuriplo-kserve-runtime
+Remote: https://github.com/neuriplo/neuriplo-kserve-runtime
 
 Reviewed ref: `master` at `baf4d9ed2eb0b8d22c0f86e22c4ec7b1a5318a1a`
 

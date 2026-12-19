@@ -4,7 +4,7 @@ Validation status: Scaffold; metadata leg implemented, agreement leg pending the
 runtime and adapter work
 
 Version set: `kserve-encoded-image-v040` in `versions.yaml`:
-[neuriplo-kserve-runtime](https://github.com/olibartfast/neuriplo-kserve-runtime)
+[neuriplo-kserve-runtime](https://github.com/neuriplo/neuriplo-kserve-runtime)
 v0.4.0, the first release with the pipeline model kind, with neuriplo-infer
 v0.10.3. The encoded-image serving leg (V-7 of
 `specs/2026-10-03-kserve-dynamic-dim-encoded-image`) is attested in
@@ -14,10 +14,10 @@ agreement leg below is still pending.
 Owning repos:
 
 - `neuriplo-platform`: this cross-repository check and the ensemble contract.
-- [neuriplo-kserve-runtime](https://github.com/olibartfast/neuriplo-kserve-runtime): serves the ensemble.
-- [neuriplo-kserve-client](https://github.com/olibartfast/neuriplo-kserve-client): protocol transport.
-- [neuriplo-infer](https://github.com/olibartfast/neuriplo-infer): both client paths under comparison.
-- [neuriplo-tasks](https://github.com/olibartfast/neuriplo-tasks): the preprocessing and postprocessing being relocated.
+- [neuriplo-kserve-runtime](https://github.com/neuriplo/neuriplo-kserve-runtime): serves the ensemble.
+- [neuriplo-kserve-client](https://github.com/neuriplo/neuriplo-kserve-client): protocol transport.
+- [neuriplo-infer](https://github.com/neuriplo/neuriplo-infer): both client paths under comparison.
+- [neuriplo-tasks](https://github.com/neuriplo/neuriplo-tasks): the preprocessing and postprocessing being relocated.
 
 ## Purpose
 
@@ -144,7 +144,7 @@ element count, so it fell hardest on exactly the configurations moving the
 largest tensors, which is why it read as a transfer cost.
 
 Copying device-to-host straight into the destination byte buffer
-([neuriplo#21](https://github.com/olibartfast/neuriplo/pull/21)) took GPU
+([neuriplo#21](https://github.com/neuriplo/neuriplo/pull/21)) took GPU
 pre+post from 70.9 ms to 26.8 ms in a same-session A/B, against tritonic's
 27.04 ms for the same model and GPU, and made GPU preprocessing alone a clear
 win rather than a loss. Detections were bit-identical across the change.

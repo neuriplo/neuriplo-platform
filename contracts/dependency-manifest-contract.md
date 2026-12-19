@@ -8,11 +8,11 @@ interface; implementation lives in that repo.
 
 Consumers:
 [`videocapture`](https://github.com/olibartfast/videocapture) (first),
-[`neuriplo`](https://github.com/olibartfast/neuriplo),
-[`neuriplo-infer`](https://github.com/olibartfast/neuriplo-infer),
-[`neuriplo-kserve-runtime`](https://github.com/olibartfast/neuriplo-kserve-runtime),
-[`neuriplo-kserve-client`](https://github.com/olibartfast/neuriplo-kserve-client),
-[`neuriplo-tasks`](https://github.com/olibartfast/neuriplo-tasks).
+[`neuriplo`](https://github.com/neuriplo/neuriplo),
+[`neuriplo-infer`](https://github.com/neuriplo/neuriplo-infer),
+[`neuriplo-kserve-runtime`](https://github.com/neuriplo/neuriplo-kserve-runtime),
+[`neuriplo-kserve-client`](https://github.com/neuriplo/neuriplo-kserve-client),
+[`neuriplo-tasks`](https://github.com/neuriplo/neuriplo-tasks).
 
 Version: 0.1.0
 
@@ -52,7 +52,7 @@ packages:
     kind: sibling
     wanted: "v0.10.0"
     providers: [fetchcontent]
-    repo: "olibartfast/neuriplo"
+    repo: "neuriplo/neuriplo"
     ref: "<40-char-sha>"
 ```
 
@@ -134,5 +134,5 @@ packages:
   - {name: onnxruntime-gpu, kind: backend-binary, wanted: "==1.19.2",
      providers: [custom-url], url: "https://...", sha256: "<64-hex>"}
   - {name: neuriplo, kind: sibling, wanted: "v0.10.0",
-     providers: [fetchcontent], repo: "olibartfast/neuriplo", ref: "<sha>"}
+     providers: [fetchcontent], repo: "neuriplo/neuriplo", ref: "<sha>"}
 ```

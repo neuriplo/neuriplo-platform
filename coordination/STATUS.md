@@ -7,7 +7,7 @@ Last updated: 2026-11-11
 | Agent role | Repo(s) | Current work | State |
 |---|---|---|---|
 | neuriplo-agent | neuriplo | Post-release: TensorRT metadata crash (top item), EngineOptions device-selection | Idle |
-| runtime-infer-agent | neuriplo-kserve-runtime, [neuriplo-infer](https://github.com/olibartfast/neuriplo-infer) | MCP stdio adapter follow-up on `feature/mcp-agent-tools`: weighted RF-DETR Nano run passes; host tool invocation remains unattested | WIP |
+| runtime-infer-agent | neuriplo-kserve-runtime, [neuriplo-infer](https://github.com/neuriplo/neuriplo-infer) | MCP stdio adapter follow-up on `feature/mcp-agent-tools`: weighted RF-DETR Nano run passes; host tool invocation remains unattested | WIP |
 | client-agent | neuriplo-kserve-client | Ensemble conformance merged to develop | Done |
 | human | merges, releases, platform | ADR 0011 + ensemble contract written; review the infer alignment branch | WIP |
 
@@ -136,9 +136,9 @@ is a human-owned pin change.
 ## Recently landed
 
 - **Release refresh 2026-11-09**:
-  [neuriplo-tasks](https://github.com/olibartfast/neuriplo-tasks) v0.8.5,
-  [nert](https://github.com/olibartfast/nert) v0.2.0, and
-  [neuriplo-infer](https://github.com/olibartfast/neuriplo-infer) v0.11.7 are
+  [neuriplo-tasks](https://github.com/neuriplo/neuriplo-tasks) v0.8.5,
+  [nert](https://github.com/neuriplo/nert) v0.2.0, and
+  [neuriplo-infer](https://github.com/neuriplo/neuriplo-infer) v0.11.7 are
   pinned by release commit in `versions.yaml`. The compatibility sets now point
   at tasks v0.8.5 / infer v0.11.7; their evidence remains historical and was
   not re-run. New draft set `infer-v0117-nert-default`. Infer v0.11.7 selects
@@ -146,8 +146,8 @@ is a human-owned pin change.
   `NERT_VERSION=v0.2.0`.
 
 - **Release refresh 2026-10-26**:
-  [neuriplo-infer](https://github.com/olibartfast/neuriplo-infer) v0.11.2,
-  [neuriplo](https://github.com/olibartfast/neuriplo) v0.11.1, and
+  [neuriplo-infer](https://github.com/neuriplo/neuriplo-infer) v0.11.2,
+  [neuriplo](https://github.com/neuriplo/neuriplo) v0.11.1, and
   [videocapture](https://github.com/olibartfast/videocapture) v0.6.1 are pinned
   by release commit in `versions.yaml`. Infer's release PR backend/KServe
   matrix and Release Guard passed. Local app suites passed 179/179 on each
@@ -229,7 +229,7 @@ is a human-owned pin change.
 
 ## MCP agent tools (2026-11-11)
 
-The [neuriplo-infer](https://github.com/olibartfast/neuriplo-infer) repository
+The [neuriplo-infer](https://github.com/neuriplo/neuriplo-infer) repository
 has implementation commit `2b751473b116a8e93a75af0b4dd5379641411bb3` plus
 review-fix commit `2288c315e80dc964d537d014f8e14640286f0113` on
 `origin/feature/mcp-agent-tools` (both pushed 2026-11-11). The local stdio

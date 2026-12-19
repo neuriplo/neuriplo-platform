@@ -2,7 +2,7 @@
 
 Reviewed on: 2026-06-03
 
-Remote: https://github.com/olibartfast/neuriplo-tasks
+Remote: https://github.com/neuriplo/neuriplo-tasks
 
 Reviewed ref: `develop` at `ed2d11e5e2f6272d40f136627db7cce7ff1e7d3a`
 

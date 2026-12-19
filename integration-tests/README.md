@@ -43,12 +43,12 @@ App-surface suites (local inference smoke, YOLO / EdgeCrafter KServe E2E,
 RF-DETR pose local-vs-KServe) moved to
 `neuriplo-infer/integration-tests/` per ADR 0003 -- executable runners live in
 the owning repo. Task x backend evidence is tracked in
-[neuriplo-infer `docs/BackendCoverage.md`](https://github.com/olibartfast/neuriplo-infer/blob/develop/docs/BackendCoverage.md).
+[neuriplo-infer `docs/BackendCoverage.md`](https://github.com/neuriplo/neuriplo-infer/blob/develop/docs/BackendCoverage.md).
 
 ## Validated Matrix Cases
 
 The YOLO / EdgeCrafter backend matrix now lives with the tests in
-[neuriplo-infer `integration-tests/`](https://github.com/olibartfast/neuriplo-infer/tree/develop/integration-tests);
+[neuriplo-infer `integration-tests/`](https://github.com/neuriplo/neuriplo-infer/tree/develop/integration-tests);
 `ecdet` converted to TFLite remains intentionally excluded (ONNX-to-TFLite
 conversion fidelity is known bad -- see the `KNOWN-BAD` cell in
 `docs/BackendCoverage.md`).

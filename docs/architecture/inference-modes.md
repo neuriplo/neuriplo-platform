@@ -106,9 +106,9 @@ output:  Float32 logits [1, 1000]
 The full wire boundary, readiness rules, naming, and error mapping live in
 [tpu-serving-contract.md](../../contracts/tpu-serving-contract.md). The export
 and validation recipe live in the `2026-11-09-tensorflow-gpu-remote-tpu` packet
-in [`neuriplo-tasks`](https://github.com/olibartfast/neuriplo-tasks), and the
+in [`neuriplo-tasks`](https://github.com/neuriplo/neuriplo-tasks), and the
 end-to-end remote harness lives in the matching packet in
-[`neuriplo-infer`](https://github.com/olibartfast/neuriplo-infer).
+[`neuriplo-infer`](https://github.com/neuriplo/neuriplo-infer).
 
 `device` and `use_gpu` remain local-only fields. They describe hardware owned by
 the local process and never name a remote TPU. Remote TPU serving adds no

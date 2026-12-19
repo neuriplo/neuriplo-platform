@@ -9,7 +9,7 @@ across 7 sibling implementation repositories.
 
 ```bash
 # 1. Clone the platform
-git clone https://github.com/olibartfast/neuriplo-platform.git
+git clone https://github.com/neuriplo/neuriplo-platform.git
 cd neuriplo-platform
 
 # 2. Bootstrap sibling repositories
@@ -97,6 +97,16 @@ When the app-owned E2E runner changes, also run its smoke from the sibling check
 ```bash
 python3 ../neuriplo-infer/integration-tests/local-inference-smoke/run.py
 ```
+
+To preview the documentation site locally:
+
+```bash
+python3 scripts/build_docs_site.py
+python3 -m pip install mkdocs-material
+mkdocs serve
+```
+
+The live site is <https://neuriplo.github.io/neuriplo-platform/>.
 
 ## Where to Go Next
 

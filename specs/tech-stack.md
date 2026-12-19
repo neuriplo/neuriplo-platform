@@ -19,9 +19,10 @@ The control plane is documents plus small validators. There is no build step.
 | Validators | Python 3.12, executable, dependency-light | Runs on a bare `ubuntu-latest` runner with no toolchain |
 | Third-party Python | `pyyaml`, and only `pyyaml` | Every added dependency is a thing CI can break on |
 | CI | GitHub Actions, `ubuntu-latest` | Hermetic: no GPU, no sibling checkouts, no serving endpoint |
-| Branching | `main`, direct or short-lived branch to PR | Sibling Gitflow rules do not apply here, per [`.agents/rules/always-apply.md`](../.agents/rules/always-apply.md) |
+| Branching | `main`, direct or short-lived branch to PR | Sibling Gitflow rules do not apply here, per [`.agents/rules/always-apply.md`](https://github.com/neuriplo/neuriplo-platform/blob/main/.agents/rules/always-apply.md) |
+| Documentation site | MkDocs Material published to GitHub Pages from `main` | Browsable docs without a second source of truth; see `mkdocs.yml` and `scripts/build_docs_site.py` |
 
-Validators live in [`scripts/`](../scripts); the entry points are
+Validators live in [`scripts/`](https://github.com/neuriplo/neuriplo-platform/tree/main/scripts); the entry points are
 `check_platform.py` (metadata, structure, ASCII, required docs),
 `check_benchmark.py` and `check_benchmark_baseline.py` (benchmark documents and
 their reachability from the version matrix), `generate_compat_report.py`, and
@@ -43,17 +44,17 @@ owning repository; this table is the platform's view of it.
 | Concern | Choice | Owner |
 |---|---|---|
 | Native implementation language and build | C++ with CMake across the six runtime and library repos and `nert` (C++17) | each owning repo |
-| Operator interface | React and TypeScript with Vite; Node.js and Fastify local adapter; Playwright browser tests | [`neuriplo-ui`](https://github.com/olibartfast/neuriplo-ui) |
-| First-party inference runtime | Dependency-free ONNX runtime, C++17, CPU reference interpreter, opset 18; experimental | [`nert`](https://github.com/olibartfast/nert) |
-| Backend execution | OpenCV DNN, ONNX Runtime, LibTorch, TensorRT, OpenVINO, LibTensorFlow, GGML, TVM | [`neuriplo`](https://github.com/olibartfast/neuriplo) |
-| Task semantics | preprocess / execute / postprocess contract, computer vision as the first domain | [`neuriplo-tasks`](https://github.com/olibartfast/neuriplo-tasks) |
-| Predictive serving protocol | KServe V2 / Open Inference Protocol, HTTP and gRPC, raw little-endian tensor payloads | [`neuriplo-kserve-client`](https://github.com/olibartfast/neuriplo-kserve-client) and [`neuriplo-kserve-runtime`](https://github.com/olibartfast/neuriplo-kserve-runtime) |
+| Operator interface | React and TypeScript with Vite; Node.js and Fastify local adapter; Playwright browser tests | [`neuriplo-ui`](https://github.com/neuriplo/neuriplo-ui) |
+| First-party inference runtime | Dependency-free ONNX runtime, C++17, CPU reference interpreter, opset 18; experimental | [`nert`](https://github.com/neuriplo/nert) |
+| Backend execution | OpenCV DNN, ONNX Runtime, LibTorch, TensorRT, OpenVINO, LibTensorFlow, GGML, TVM | [`neuriplo`](https://github.com/neuriplo/neuriplo) |
+| Task semantics | preprocess / execute / postprocess contract, computer vision as the first domain | [`neuriplo-tasks`](https://github.com/neuriplo/neuriplo-tasks) |
+| Predictive serving protocol | KServe V2 / Open Inference Protocol, HTTP and gRPC, raw little-endian tensor payloads | [`neuriplo-kserve-client`](https://github.com/neuriplo/neuriplo-kserve-client) and [`neuriplo-kserve-runtime`](https://github.com/neuriplo/neuriplo-kserve-runtime) |
 | Generative serving protocol | OpenAI-compatible endpoints (chat/completions, embeddings, SSE), served by llama-server or a vLLM-backed deployment | outside the ecosystem, per [ADR 0006](../docs/adr/0006-generative-serving-over-openai-protocol.md) |
-| Ensembles | native runtime pipeline model kind, with GPU preprocessing available through a DALI-hosted pipeline | [`neuriplo-kserve-runtime`](https://github.com/olibartfast/neuriplo-kserve-runtime), per [ADR 0011](../docs/adr/0011-ensemble-pipeline-serving.md) |
-| Application wiring | CLI, configuration, pipeline builder, visualization | [`neuriplo-infer`](https://github.com/olibartfast/neuriplo-infer) |
-| Capability-driven UI configuration | Build-specific tasks, models, sources, parameters, workflows, backends, protocols, and transports discovered through the local adapter | [`neuriplo-infer`](https://github.com/olibartfast/neuriplo-infer) owns the contract; [`neuriplo-ui`](https://github.com/olibartfast/neuriplo-ui) consumes it |
+| Ensembles | native runtime pipeline model kind, with GPU preprocessing available through a DALI-hosted pipeline | [`neuriplo-kserve-runtime`](https://github.com/neuriplo/neuriplo-kserve-runtime), per [ADR 0011](../docs/adr/0011-ensemble-pipeline-serving.md) |
+| Application wiring | CLI, configuration, pipeline builder, visualization | [`neuriplo-infer`](https://github.com/neuriplo/neuriplo-infer) |
+| Capability-driven UI configuration | Build-specific tasks, models, sources, parameters, workflows, backends, protocols, and transports discovered through the local adapter | [`neuriplo-infer`](https://github.com/neuriplo/neuriplo-infer) owns the contract; [`neuriplo-ui`](https://github.com/neuriplo/neuriplo-ui) consumes it |
 | Video and image sources | OpenCV with optional GStreamer and FFmpeg backends | [`videocapture`](https://github.com/olibartfast/videocapture) |
-| Accelerators | CUDA is the primary target; ROCm (via the ONNX Runtime provider) and oneAPI (via the OpenVINO GPU plugin) are planned, not shipped | [`neuriplo`](https://github.com/olibartfast/neuriplo) |
+| Accelerators | CUDA is the primary target; ROCm (via the ONNX Runtime provider) and oneAPI (via the OpenVINO GPU plugin) are planned, not shipped | [`neuriplo`](https://github.com/neuriplo/neuriplo) |
 
 The backend list above is the declared set in
 [`ops/repo-meta/neuriplo.yaml`](../ops/repo-meta/neuriplo.yaml). Records added

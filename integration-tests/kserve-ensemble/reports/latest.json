@@ -53,43 +53,43 @@
   "repositories": [
     {
       "name": "neuriplo-tasks",
-      "version": "v0.8.2",
-      "ref": "843cdb866826c55b173536b17db1f12583abf9ae",
-      "url": "https://github.com/olibartfast/neuriplo-tasks",
+      "version": "v0.8.5",
+      "ref": "95808894c27234a97f6186de0113315983b8456e",
+      "url": "https://github.com/neuriplo/neuriplo-tasks",
       "tag_resolves_to_ref": "yes"
     },
     {
       "name": "neuriplo",
-      "version": "v0.10.0",
-      "ref": "1664b4547f905860386213b2aa2adc29ce91369f",
-      "url": "https://github.com/olibartfast/neuriplo",
+      "version": "v0.11.3",
+      "ref": "6b00bf3468bc7f8553e73091ac9369cb4070696b",
+      "url": "https://github.com/neuriplo/neuriplo",
       "tag_resolves_to_ref": "yes"
     },
     {
       "name": "neuriplo-infer",
-      "version": "v0.10.3",
-      "ref": "4fd2d9e910e80c963fd337059d7257f5150d4af0",
-      "url": "https://github.com/olibartfast/neuriplo-infer",
+      "version": "v0.11.7",
+      "ref": "b90415be03ba282a352b93f8f292b3866759dc46",
+      "url": "https://github.com/neuriplo/neuriplo-infer",
       "tag_resolves_to_ref": "yes"
     },
     {
       "name": "neuriplo-kserve-client",
       "version": "v0.4.0",
-      "ref": "e741f4286de61bf82b9d6925d2ce5da3a2ede5a7",
-      "url": "https://github.com/olibartfast/neuriplo-kserve-client",
+      "ref": "b9b154db421c6f02b73673e7c8a952bbfbaba8fa",
+      "url": "https://github.com/neuriplo/neuriplo-kserve-client",
       "tag_resolves_to_ref": "yes"
     },
     {
       "name": "neuriplo-kserve-runtime",
       "version": "v0.4.0",
-      "ref": "ce00f4c350fad4aff9ad398b1871dad4e3aa4621",
-      "url": "https://github.com/olibartfast/neuriplo-kserve-runtime",
+      "ref": "db0faa728c13a8ea59f9b3c97feddbdaf0a26596",
+      "url": "https://github.com/neuriplo/neuriplo-kserve-runtime",
       "tag_resolves_to_ref": "yes"
     },
     {
       "name": "videocapture",
-      "version": "v0.6.0",
-      "ref": "ebc7208d2b3de485d76aa7c06261ac80b0a22eaa",
+      "version": "v0.6.1",
+      "ref": "9429bc6b4995e9f2b4436fcd460f16ccce3d1196",
       "url": "https://github.com/olibartfast/videocapture",
       "tag_resolves_to_ref": "yes"
     }

@@ -1,8 +1,8 @@
 # Capability Discovery Contract
 
-Owner: [`neuriplo-infer`](https://github.com/olibartfast/neuriplo-infer)
+Owner: [`neuriplo-infer`](https://github.com/neuriplo/neuriplo-infer)
 
-Consumers: [`neuriplo-ui`](https://github.com/olibartfast/neuriplo-ui), other
+Consumers: [`neuriplo-ui`](https://github.com/neuriplo/neuriplo-ui), other
 out-of-process configuration tools
 
 Version: 2
@@ -17,9 +17,9 @@ registry of tasks, models, sources, parameters, local backends, or remote
 protocols.
 
 The owning JSON Schema is
-[`docs/capabilities.schema.json`](https://github.com/olibartfast/neuriplo-infer/blob/v0.10.2/docs/capabilities.schema.json)
+[`docs/capabilities.schema.json`](https://github.com/neuriplo/neuriplo-infer/blob/v0.10.2/docs/capabilities.schema.json)
 (version 2). Version 1 is preserved as
-[`docs/capabilities.schema.v1.json`](https://github.com/olibartfast/neuriplo-infer/blob/v0.10.2/docs/capabilities.schema.v1.json).
+[`docs/capabilities.schema.v1.json`](https://github.com/neuriplo/neuriplo-infer/blob/v0.10.2/docs/capabilities.schema.v1.json).
 This contract defines ownership and compatibility expectations; it does not
 copy that schema.
 

@@ -13,20 +13,20 @@ checks:
       neuriplo-kserve-runtime at tag v0.4.0 (ce00f4c) configured with the
       real-onnx-grpc preset and NEURIPLO_RUNTIME_ENABLE_TASKS=ON against its
       versions.env pins (neuriplo v0.10.0, neuriplo-tasks v0.8.2).
-    source: https://github.com/olibartfast/neuriplo-kserve-runtime/releases/tag/v0.4.0
+    source: https://github.com/neuriplo/neuriplo-kserve-runtime/releases/tag/v0.4.0
   build:
     status: pass
     detail: >
       The runtime built at the tag and reports "neuriplo-kserve-runtime 0.4.0".
       Release CI passed 13 of 13 jobs on the release PR, including the
       debug-tasks build.
-    source: https://github.com/olibartfast/neuriplo-kserve-runtime/pull/27
+    source: https://github.com/neuriplo/neuriplo-kserve-runtime/pull/27
   unit_tests:
     status: pass
     detail: >
       Release CI on the release PR: debug, gRPC, real ONNX + gRPC,
       task-enabled, sanitizer (asan, tsan, ubsan) and valgrind jobs all pass.
-    source: https://github.com/olibartfast/neuriplo-kserve-runtime/pull/27
+    source: https://github.com/neuriplo/neuriplo-kserve-runtime/pull/27
   local_embedded_smoke:
     status: skipped
     detail: >
@@ -44,4 +44,4 @@ checks:
       decoded server envelope gives bicycle 0.95, dog 0.94, car 0.58 and
       truck 0.55. Negative control: v0.3.2 refuses the ensemble load
       (409 "unsupported backend: ensemble") and the client exits 1.
-    source: https://github.com/olibartfast/neuriplo-infer/pull/60
+    source: https://github.com/neuriplo/neuriplo-infer/pull/60

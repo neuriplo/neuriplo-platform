@@ -73,14 +73,18 @@ def resolve_clone_url(name: str, org: str, use_ssh: bool) -> str:
     return f"https://github.com/{org}/{name}.git"
 
 
+def resolve_repo_org(meta: dict[str, Any], default_org: str) -> str:
+    return str(meta.get("github_org") or default_org)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Bootstrap the neuriplo development environment"
     )
     parser.add_argument(
         "--org",
-        default="olibartfast",
-        help="GitHub organization for sibling repos (default: olibartfast)",
+        default="neuriplo",
+        help="Default GitHub organization for sibling repos (default: neuriplo)",
     )
     parser.add_argument(
         "--ssh",
@@ -126,7 +130,8 @@ def main() -> int:
             if args.skip_clone:
                 errors.append(f"{name}: missing and --skip-clone set")
                 continue
-            url = resolve_clone_url(name, args.org, args.use_ssh)
+            repo_org = resolve_repo_org(meta, args.org)
+            url = resolve_clone_url(name, repo_org, args.use_ssh)
             if not git_clone(url, dest):
                 errors.append(f"{name}: clone failed")
                 continue

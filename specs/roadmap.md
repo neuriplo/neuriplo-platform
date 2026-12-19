@@ -6,7 +6,7 @@ production-readiness gaps lives in
 [`docs/architecture/production-roadmap.md`](../docs/architecture/production-roadmap.md),
 and this file only says which of those gaps are being cut into packets next.
 
-Last updated: 2026-10-29
+Last updated: 2026-12-19
 
 ## How To Read This
 
@@ -26,6 +26,7 @@ advance what evidence closes it.
 
 | Packet | State |
 |---|---|
+| [2026-12-19-github-organization-migration](2026-12-19-github-organization-migration/requirements.md) | Complete (2026-12-19). Repositories consolidated under the `neuriplo` GitHub organization with per-repo organization overrides for unmoved repos, org profile, Pages docs site, and roadmap project. |
 | [2026-10-29-heterogeneous-scheduler-placement](2026-10-29-heterogeneous-scheduler-placement/requirements.md) | Complete (2026-10-29). Generic profiles, executor-neutral job/evidence contract (Slurm first), Windows native-runner profile, SDK cache limits, on-demand policy, privacy rule. Group 5 (first executor runs) deferred to an operator-scheduled session. |
 | [2026-10-13-unified-dependency-manager](2026-10-13-unified-dependency-manager/requirements.md) | Complete (2026-10-30). coldpac v0.1.2 released; videocapture fetches it at tag via FetchContent (PR #19 merged). Contract stays Draft pending the promotion packet. |
 | [2026-10-03-kserve-dynamic-dim-encoded-image](2026-10-03-kserve-dynamic-dim-encoded-image/requirements.md) | Complete (2026-10-05). neuriplo-kserve-runtime v0.4.0 released after a full audit (4 blockers, 16 major, 31 minor, plus 3 release-review defects, fixed in #19, #21-#24); V-7 attested on the tag; neuriplo-infer v0.10.3 records the closed encoded-image limitation. |

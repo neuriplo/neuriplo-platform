@@ -2,7 +2,7 @@
 
 Reviewed on: 2026-06-03
 
-Remote: https://github.com/olibartfast/neuriplo-platform
+Remote: https://github.com/neuriplo/neuriplo-platform
 
 Reviewed ref: `main`
 

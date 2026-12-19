@@ -11,17 +11,17 @@ checks:
     detail: >
       Clean FetchContent configurations resolved neuriplo-tasks v0.6.0 for
       neuriplo-infer, tritonic, and neuriplo-track without local sibling overrides.
-    source: https://github.com/olibartfast/neuriplo-tasks/releases/tag/v0.6.0
+    source: https://github.com/neuriplo/neuriplo-tasks/releases/tag/v0.6.0
   build:
     status: pass
     detail: >
       Clean consumer builds completed against neuriplo-tasks v0.6.0.
-    source: https://github.com/olibartfast/neuriplo-infer/actions/runs/29083700397
+    source: https://github.com/neuriplo/neuriplo-infer/actions/runs/29083700397
   unit_tests:
     status: pass
     detail: >
       neuriplo-infer passed 29 CTest tests and tritonic passed 50 CTest tests.
-    source: https://github.com/olibartfast/neuriplo-infer/actions/runs/29083700397
+    source: https://github.com/neuriplo/neuriplo-infer/actions/runs/29083700397
   local_embedded_smoke:
     status: pass
     detail: >
@@ -32,4 +32,4 @@ checks:
     detail: >
       neuriplo-infer KServe HTTP plus gRPC CI completed successfully against
       the merged develop commit.
-    source: https://github.com/olibartfast/neuriplo-infer/actions/runs/29083700397
+    source: https://github.com/neuriplo/neuriplo-infer/actions/runs/29083700397

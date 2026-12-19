@@ -12,15 +12,15 @@ changing the platform result contract.
 
 ## Repositories Involved
 
-- [`neuriplo-tasks`](https://github.com/olibartfast/neuriplo-tasks): task type,
+- [`neuriplo-tasks`](https://github.com/neuriplo/neuriplo-tasks): task type,
   preprocessing, postprocessing, and pose result schema.
-- [`neuriplo`](https://github.com/olibartfast/neuriplo): backend abstraction,
+- [`neuriplo`](https://github.com/neuriplo/neuriplo): backend abstraction,
   model execution, and backend capability reporting.
-- [`neuriplo-infer`](https://github.com/olibartfast/neuriplo-infer): local
+- [`neuriplo-infer`](https://github.com/neuriplo/neuriplo-infer): local
   embedded flow, remote KServe client flow, rendering, and benchmark command.
-- [`neuriplo-kserve-client`](https://github.com/olibartfast/neuriplo-kserve-client):
+- [`neuriplo-kserve-client`](https://github.com/neuriplo/neuriplo-kserve-client):
   KServe V2 / Open Inference Protocol gRPC transport used by the app flow.
-- [`neuriplo-kserve-runtime`](https://github.com/olibartfast/neuriplo-kserve-runtime):
+- [`neuriplo-kserve-runtime`](https://github.com/neuriplo/neuriplo-kserve-runtime):
   serving runtime, model lifecycle, request admission, and response encoding.
 - [`videocapture`](https://github.com/olibartfast/videocapture): image/video
   source layer when the input is not a direct image path.

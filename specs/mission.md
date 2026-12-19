@@ -22,7 +22,7 @@ that matter most in production:
 - Was that decision made, or merely assumed?
 - Is the measured behavior better or worse than the last time anyone looked?
 
-[`neuriplo-platform`](https://github.com/olibartfast/neuriplo-platform) exists to
+[`neuriplo-platform`](https://github.com/neuriplo/neuriplo-platform) exists to
 answer those four questions and nothing else. It is the architecture control
 plane: it holds the decisions, the cross-repository interfaces, the pinned
 compatibility sets, and the evidence that closes them. It holds no runtime code,

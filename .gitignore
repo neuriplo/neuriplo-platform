@@ -15,3 +15,7 @@ operator-inventory/
 
 # Local secret files (passwords, tokens). Never commit.
 .env
+
+# MkDocs staging and local site output.
+build/
+site/

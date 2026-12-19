@@ -17,7 +17,7 @@ envelope.
 This contract is transcribed from
 [tritonic](https://github.com/olibartfast/tritonic) v0.4.0, which serves
 ensembles through NVIDIA Triton and DALI. Recording it here lets
-[neuriplo-kserve-runtime](https://github.com/olibartfast/neuriplo-kserve-runtime)
+[neuriplo-kserve-runtime](https://github.com/neuriplo/neuriplo-kserve-runtime)
 and a Triton deployment be interchangeable behind the same client code. See
 [ADR 0011](../docs/adr/0011-ensemble-pipeline-serving.md) for why the runtime
 implements this natively rather than adopting Triton.

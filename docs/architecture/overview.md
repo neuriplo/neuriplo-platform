@@ -62,7 +62,7 @@ External systems:
 
 ## Repository Responsibilities
 
-### [neuriplo-tasks](https://github.com/olibartfast/neuriplo-tasks)
+### [neuriplo-tasks](https://github.com/neuriplo/neuriplo-tasks)
 
 Owns:
 
@@ -87,7 +87,7 @@ Likely patterns:
 - Adapter
 - Explicit task contracts
 
-### [neuriplo](https://github.com/olibartfast/neuriplo)
+### [neuriplo](https://github.com/neuriplo/neuriplo)
 
 Owns:
 
@@ -106,7 +106,7 @@ Likely patterns:
 - RAII
 - Runtime factory registry
 
-### [nert](https://github.com/olibartfast/nert)
+### [nert](https://github.com/neuriplo/nert)
 
 Owns:
 
@@ -129,7 +129,7 @@ Likely patterns:
 - Registry (operator kernels)
 - RAII
 
-### [neuriplo-infer](https://github.com/olibartfast/neuriplo-infer)
+### [neuriplo-infer](https://github.com/neuriplo/neuriplo-infer)
 
 Owns:
 
@@ -149,7 +149,7 @@ Likely patterns:
 - Builder
 - Command
 
-### [neuriplo-ui](https://github.com/olibartfast/neuriplo-ui)
+### [neuriplo-ui](https://github.com/neuriplo/neuriplo-ui)
 
 Owns:
 
@@ -170,7 +170,7 @@ Likely patterns:
 - Dependency Injection
 - Command
 
-### [neuriplo-kserve-client](https://github.com/olibartfast/neuriplo-kserve-client)
+### [neuriplo-kserve-client](https://github.com/neuriplo/neuriplo-kserve-client)
 
 Owns:
 
@@ -188,7 +188,7 @@ Likely patterns:
 - Retry / Backoff / Timeout
 - Pure protocol/codec helpers
 
-### [neuriplo-kserve-runtime](https://github.com/olibartfast/neuriplo-kserve-runtime)
+### [neuriplo-kserve-runtime](https://github.com/neuriplo/neuriplo-kserve-runtime)
 
 Owns:
 
@@ -215,7 +215,7 @@ Likely patterns:
 - Health Endpoint
 - Idempotent Consumer
 
-### [neuriplo-platform](https://github.com/olibartfast/neuriplo-platform)
+### [neuriplo-platform](https://github.com/neuriplo/neuriplo-platform)
 
 Owns:
 
