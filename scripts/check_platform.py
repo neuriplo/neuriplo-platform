@@ -63,7 +63,26 @@ def validate_versions(errors: list[str]) -> None:
     versions = load_yaml(ROOT / "versions.yaml")
     cluster = load_yaml(ROOT / "ops" / "CLUSTER_MAP.yaml")
     repos = versions.get("repositories", {})
+    sources = versions.get("repository_sources", {})
     compat_sets = versions.get("compatibility_sets", [])
+
+    if not isinstance(sources, dict) or not sources:
+        fail(errors, "versions.yaml missing repository_sources")
+    else:
+        for name, meta in sources.items():
+            if not isinstance(meta, dict):
+                fail(errors, f"repository_sources.{name} must be a mapping")
+                continue
+            for field in ("owner", "visibility"):
+                if not meta.get(field):
+                    fail(errors, f"repository_sources.{name} missing {field}")
+        if isinstance(repos, dict) and set(sources) != set(repos):
+            missing_sources = sorted(set(repos) - set(sources))
+            extra_sources = sorted(set(sources) - set(repos))
+            if missing_sources:
+                fail(errors, f"repositories missing from repository_sources: {', '.join(missing_sources)}")
+            if extra_sources:
+                fail(errors, f"repository_sources missing from repositories: {', '.join(extra_sources)}")
 
     required = pinned_cluster_repos(cluster)
     missing = sorted(required - set(repos))
@@ -89,12 +108,9 @@ def validate_versions(errors: list[str]) -> None:
             if name not in repos:
                 fail(errors, f"compatibility set {compat_name}: unknown repo {name}")
                 continue
-            declared = str(repos[name].get("version"))
-            if declared == "wip":
-                if not SHA_RE.match(str(value)):
-                    fail(errors, f"compatibility set {compat_name}: WIP {name} must use commit SHA")
-            elif value != declared:
-                fail(errors, f"compatibility set {compat_name}: {name} uses {value}, expected {declared}")
+            pin = str(value)
+            if not TAG_RE.match(pin) and not SHA_RE.match(pin):
+                fail(errors, f"compatibility set {compat_name}: {name} pin must be a tag or 40-char commit SHA, got {pin}")
 
         baselines = compat.get("benchmark_baselines", [])
         if not isinstance(baselines, list):

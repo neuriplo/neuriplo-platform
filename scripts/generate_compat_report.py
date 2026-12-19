@@ -5,9 +5,8 @@ The report is the platform's evidence that a pinned set of independently
 versioned repositories works together. It distinguishes two classes of checks:
 
   metadata CI  - executed here, on any runner, with no GPU or C++ tooling:
-                   * pinned ref integrity (the version tag resolves to the
-                     40-char commit SHA recorded in versions.yaml)
-                   * version consistency between the matrix and the set
+                   * pinned tag integrity (each frozen compatibility-set pin
+                     resolves to a reachable commit)
                    * benchmark baseline files conform to the benchmarking
                      contract conformance shape (delegated to check_benchmark)
                    * result contract presence and baseline drift checks
@@ -52,6 +51,8 @@ from check_benchmark import validate_document as validate_benchmark_doc  # noqa:
 ROOT = SCRIPTS_DIR.parent
 SHA_SHORT = 8
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+TAG_RE = re.compile(r"^v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
+SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 EVIDENCE_STATUSES = {"pass", "fail", "skipped", "not_attested"}
 ATTESTED_CHECK_KEYS = [
     "configure",
@@ -239,46 +240,44 @@ def build_report(
     repo_failures: list[str] = []
     for name, set_version in target.get("repositories", {}).items():
         meta = repos.get(name, {})
-        version = str(meta.get("version", ""))
-        ref = str(meta.get("ref", ""))
+        version = str(set_version)
         repo_org = str(meta.get("github_org") or org)
         url = f"https://github.com/{repo_org}/{name}"
         row = {
             "name": name,
             "url": url,
             "version": version,
-            "set_version": str(set_version),
-            "ref": ref,
-            "ref_short": ref[:SHA_SHORT],
+            "set_version": version,
+            "ref": "",
+            "ref_short": "",
             "tag_ref": "skipped",
             "status": "skipped (offline)",
         }
-        expected_value = ref if version == "wip" else version
-        if expected_value != str(set_version):
-            row.update(tag_ref="FAIL", status=f"FAIL: set pins {set_version}, matrix pins {expected_value}")
-            repo_failures.append(f"{name}: set pins {set_version}, matrix pins {expected_value}")
         if not offline:
             try:
-                if version == "wip":
-                    reachable = is_commit_reachable(url, ref)
-                    if not reachable:
-                        row.update(tag_ref="missing", status=f"FAIL: commit {ref[:SHA_SHORT]} not reachable")
-                        repo_failures.append(f"{name}: commit {ref} not reachable")
-                    else:
-                        row.update(tag_ref="yes", status="verified")
-                else:
+                if TAG_RE.match(version):
                     commit = resolve_tag_commit(url, version)
                     if commit is None:
                         row.update(tag_ref="missing", status=f"FAIL: tag {version} not found")
                         repo_failures.append(f"{name}: tag {version} not found")
-                    elif commit != ref:
-                        row.update(
-                            tag_ref="mismatch",
-                            status=f"FAIL: tag resolves to {commit[:SHA_SHORT]}, matrix pins {ref[:SHA_SHORT]}",
-                        )
-                        repo_failures.append(f"{name}: tag {version} resolves to {commit}, matrix pins {ref}")
                     else:
-                        row.update(tag_ref="yes", status="verified")
+                        row.update(
+                            ref=commit,
+                            ref_short=commit[:SHA_SHORT],
+                            tag_ref="yes",
+                            status="verified",
+                        )
+                elif SHA_RE.match(version):
+                    row.update(ref=version, ref_short=version[:SHA_SHORT])
+                    reachable = is_commit_reachable(url, version)
+                    if not reachable:
+                        row.update(tag_ref="missing", status=f"FAIL: commit {version[:SHA_SHORT]} not reachable")
+                        repo_failures.append(f"{name}: commit {version} not reachable")
+                    else:
+                        row.update(tag_ref="commit", status="verified")
+                else:
+                    row.update(tag_ref="FAIL", status=f"FAIL: invalid pin {version}")
+                    repo_failures.append(f"{name}: invalid pin {version}")
             except ReachabilityError as exc:
                 row.update(tag_ref="FAIL", status=f"FAIL: unreachable ({exc})")
                 repo_failures.append(f"{name}: unreachable ({exc})")

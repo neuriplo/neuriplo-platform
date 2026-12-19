@@ -25,8 +25,10 @@ The control plane is documents plus small validators. There is no build step.
 Validators live in [`scripts/`](https://github.com/neuriplo/neuriplo-platform/tree/main/scripts); the entry points are
 `check_platform.py` (metadata, structure, ASCII, required docs),
 `check_benchmark.py` and `check_benchmark_baseline.py` (benchmark documents and
-their reachability from the version matrix), `generate_compat_report.py`, and
-`bootstrap.py` (clones siblings at their pinned refs).
+their reachability from the version matrix), `generate_compat_report.py`,
+`bootstrap.py` (clones siblings at their pinned refs), and
+`sync_release_matrix.py` (derives the current-release block and release matrix
+from owning-repository tags and `versions.env` pins).
 
 Constraints that follow from the above, and that every packet inherits:
 

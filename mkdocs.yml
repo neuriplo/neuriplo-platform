@@ -43,6 +43,7 @@ nav:
       - Heterogeneous Placement: docs/architecture/heterogeneous-placement.md
       - Modern Patterns: docs/architecture/modern-patterns.md
       - Production Roadmap: docs/architecture/production-roadmap.md
+      - Release Matrix: docs/architecture/release-matrix.md
   - Contracts:
       - Index: contracts/README.md
       - Backend: contracts/backend-contract.md
@@ -74,6 +75,7 @@ nav:
       - 0013 Create Nert: docs/adr/0013-create-nert-repository.md
       - 0013 Dependency Manager: docs/adr/0013-standalone-dependency-manager.md
       - 0014 Generic Profiles: docs/adr/0014-generic-profiles-executor-neutral-scheduling.md
+      - 0015 Derived Release Matrix: docs/adr/0015-derived-release-matrix.md
   - Operations:
       - Index: ops/README.md
       - Runbooks:

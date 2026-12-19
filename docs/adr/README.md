@@ -22,3 +22,4 @@ Use [0000-template.md](0000-template.md) for new records.
 - [0012 Adopt browser-based neuriplo-ui as the operator application layer](0012-adopt-browser-neuriplo-ui.md)
 - [0013 Create the nert repository for the Neuriplo Engine Runtime](0013-create-nert-repository.md)
 - [0014 Generic profiles with executor-neutral scheduling](0014-generic-profiles-executor-neutral-scheduling.md)
+- [0015 Derive release facts and freeze compatibility sets](0015-derived-release-matrix.md)

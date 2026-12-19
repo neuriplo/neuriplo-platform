@@ -53,22 +53,22 @@
   "repositories": [
     {
       "name": "neuriplo-tasks",
-      "version": "v0.8.5",
-      "ref": "95808894c27234a97f6186de0113315983b8456e",
+      "version": "v0.8.2",
+      "ref": "036a978e56e8b88fb2db0938a9bf208ae08775e6",
       "url": "https://github.com/neuriplo/neuriplo-tasks",
       "tag_resolves_to_ref": "yes"
     },
     {
       "name": "neuriplo",
-      "version": "v0.11.3",
-      "ref": "6b00bf3468bc7f8553e73091ac9369cb4070696b",
+      "version": "v0.10.0",
+      "ref": "3236d61578295558c957115b5d4bba392dc43aeb",
       "url": "https://github.com/neuriplo/neuriplo",
       "tag_resolves_to_ref": "yes"
     },
     {
       "name": "neuriplo-infer",
-      "version": "v0.11.7",
-      "ref": "b90415be03ba282a352b93f8f292b3866759dc46",
+      "version": "v0.10.3",
+      "ref": "3b0860a81c1c311f8435dfc964ccc7f6ce217ef2",
       "url": "https://github.com/neuriplo/neuriplo-infer",
       "tag_resolves_to_ref": "yes"
     },
@@ -88,8 +88,8 @@
     },
     {
       "name": "videocapture",
-      "version": "v0.6.1",
-      "ref": "9429bc6b4995e9f2b4436fcd460f16ccce3d1196",
+      "version": "v0.6.0",
+      "ref": "95a77257d3542d52368d84bd060e211e15242b8d",
       "url": "https://github.com/olibartfast/videocapture",
       "tag_resolves_to_ref": "yes"
     }

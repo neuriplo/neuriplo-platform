@@ -26,6 +26,7 @@ advance what evidence closes it.
 
 | Packet | State |
 |---|---|
+| [2026-12-19-derived-release-matrix](2026-12-19-derived-release-matrix/requirements.md) | Complete (2026-12-19). Current release facts derive from repository tags and versions.env; compatibility sets are frozen at attested versions; Release Intake regenerates via auto-merge PR. |
 | [2026-12-19-github-organization-migration](2026-12-19-github-organization-migration/requirements.md) | Complete (2026-12-19). Repositories consolidated under the `neuriplo` GitHub organization with per-repo organization overrides for unmoved repos, org profile, Pages docs site, and roadmap project. |
 | [2026-10-29-heterogeneous-scheduler-placement](2026-10-29-heterogeneous-scheduler-placement/requirements.md) | Complete (2026-10-29). Generic profiles, executor-neutral job/evidence contract (Slurm first), Windows native-runner profile, SDK cache limits, on-demand policy, privacy rule. Group 5 (first executor runs) deferred to an operator-scheduled session. |
 | [2026-10-13-unified-dependency-manager](2026-10-13-unified-dependency-manager/requirements.md) | Complete (2026-10-30). coldpac v0.1.2 released; videocapture fetches it at tag via FetchContent (PR #19 merged). Contract stays Draft pending the promotion packet. |
@@ -82,12 +83,12 @@ closes. Nothing below is committed until it has a dated directory.
    with write allowlists from [`ops/CLUSTER_MAP.yaml`](../ops/CLUSTER_MAP.yaml),
    and move the `coordination/` inbox to a handoff-packet shape. Both were
    deferred out of the current packet.
-9. **Compatibility matrix refresh.** Current `versions.yaml` pins lag the
-   latest releases (`neuriplo-tasks` v0.9.0, `neuriplo` v0.11.4,
-   `neuriplo-infer` v0.13.0), and `neuriplo-kserve-runtime` still pins
-   `neuriplo` v0.10.0 and `neuriplo-tasks` v0.8.2. Refresh the pins, re-attest
-   or explicitly mark existing evidence historical, and consolidate repeated
-   pin-refresh notes into one changelog.
+9. **Current-stack compatibility attestation.** Freeze a new compatibility set
+   at the current releases (`neuriplo-tasks` v0.9.0, `neuriplo` v0.11.4,
+   `neuriplo-infer` v0.13.0, `neuriplo-kserve-runtime` v0.4.0) with fresh
+   evidence, and re-attest `neuriplo-kserve-runtime`'s older sibling pins
+   (`neuriplo` v0.10.0, `neuriplo-tasks` v0.8.2). Existing sets remain frozen
+   at their attested versions.
 
 ## Later
 

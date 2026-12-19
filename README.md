@@ -112,6 +112,6 @@ Core reference:
 - [Architecture overview](docs/architecture/overview.md)
 - [ADR index](docs/adr/README.md)
 - [Contract index](contracts/README.md)
-- [Version matrix](versions.yaml)
+- [Derived release matrix](docs/architecture/release-matrix.md) and [versions.yaml](versions.yaml)
 - [Example scenarios](examples/README.md)
 - [Integration tests and validated model matrix](integration-tests/README.md)
