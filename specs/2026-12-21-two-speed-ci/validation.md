@@ -49,6 +49,11 @@
   - `neuriplo-infer` merge commit `4fbb75a`, CI run 50879891746: CI scope and
     Build & Test (NERT default) passed with no extended variant; E2E Example
     Emulation run 50879891404 passed.
+- Full extended dispatch verification:
+  - `neuriplo-tasks` workflow_dispatch with `full_matrix=true` on `main@56d630a`,
+    run 50883624562: all jobs passed (CI scope, Format Check, Cppcheck,
+    Build & Test, Build with Strict Warnings, Clang-Tidy 5 min, Valgrind
+    7 min, Windows Build & Test 2 min).
 - The `full-ci` label exists on `neuriplo`, `neuriplo-tasks`,
   `neuriplo-infer`, `neuriplo-kserve-client`, and `neuriplo-kserve-runtime`.
 - Only `neuriplo-infer/scripts/publish_github_release.sh` dispatches platform
