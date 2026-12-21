@@ -1,6 +1,7 @@
 name: nert
 repo_root: ../nert
 role: inference-runtime-layer
+tier: tier-3-foundation
 primary_role: nert-agent
 default_branches:
   default: main

@@ -1,6 +1,7 @@
 name: neuriplo-kserve-runtime
 repo_root: ../neuriplo-kserve-runtime
 role: serving-runtime-layer
+tier: tier-2-serving
 default_branches:
   integration: develop
   release: master

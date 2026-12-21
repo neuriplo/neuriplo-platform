@@ -1,6 +1,7 @@
 name: neuriplo-kserve-client
 repo_root: ../neuriplo-kserve-client
 role: kserve-protocol-client-layer
+tier: tier-2-serving
 primary_role: client-agent
 default_branches:
   integration: develop

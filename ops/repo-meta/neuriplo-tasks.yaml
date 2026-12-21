@@ -1,6 +1,7 @@
 name: neuriplo-tasks
 repo_root: ../neuriplo-tasks
 role: domain-task-layer
+tier: tier-1-core
 default_branches:
   integration: develop
   release: master

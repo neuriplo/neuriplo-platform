@@ -1,6 +1,7 @@
 name: videocapture
 repo_root: ../videocapture
 role: video-io
+tier: tier-3-foundation
 default_branches:
   integration: develop
   release: master

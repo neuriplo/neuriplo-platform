@@ -1,6 +1,7 @@
 name: neuriplo-platform
 repo_root: .
 role: architecture-control-plane
+tier: tier-1-core
 default_branches:
   default: main
 

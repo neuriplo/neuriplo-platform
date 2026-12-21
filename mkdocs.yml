@@ -76,6 +76,7 @@ nav:
       - 0013 Dependency Manager: docs/adr/0013-standalone-dependency-manager.md
       - 0014 Generic Profiles: docs/adr/0014-generic-profiles-executor-neutral-scheduling.md
       - 0015 Derived Release Matrix: docs/adr/0015-derived-release-matrix.md
+      - 0016 Trunk-Based Development: docs/adr/0016-adopt-trunk-based-development-and-repo-tiers.md
   - Operations:
       - Index: ops/README.md
       - Runbooks:

@@ -1,6 +1,7 @@
 name: neuriplo-ui
 repo_root: ../neuriplo-ui
 role: operator-ui-layer
+tier: tier-1-core
 primary_role: ui-agent
 default_branches:
   default: master
