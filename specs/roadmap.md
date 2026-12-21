@@ -26,6 +26,7 @@ advance what evidence closes it.
 
 | Packet | State |
 |---|---|
+| [2026-12-21-neuriplo-ui-two-speed-ci](2026-12-21-neuriplo-ui-two-speed-ci/requirements.md) | Complete (2026-12-21). `neuriplo-ui` installer smoke matrix gated behind `full-ci` label, `v*` tags, active weekly schedule, or manual dispatch. |
 | [2026-12-21-two-speed-ci](2026-12-21-two-speed-ci/requirements.md) | Complete (2026-12-21). Fast default PR/main gate with extended matrix gated by `full-ci` label, `v*` tags, active weekly schedule, or manual dispatch. |
 | [2026-12-21-trunk-based-migration-and-org-hygiene](2026-12-21-trunk-based-migration-and-org-hygiene/requirements.md) | Complete (2026-12-21). ADR 0016 standardizes trunk-based `main` and service tiers; org-hygiene baseline gate active with 0 known debt items. |
 | [2026-12-19-derived-release-matrix](2026-12-19-derived-release-matrix/requirements.md) | Complete (2026-12-19). Current release facts derive from repository tags and versions.env; compatibility sets are frozen at attested versions; Release Intake regenerates via auto-merge PR. |

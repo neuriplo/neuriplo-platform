@@ -54,6 +54,15 @@
     run 50883624562: all jobs passed (CI scope, Format Check, Cppcheck,
     Build & Test, Build with Strict Warnings, Clang-Tidy 5 min, Valgrind
     7 min, Windows Build & Test 2 min).
+  - `neuriplo-infer` workflow_dispatch with `full_matrix=true` on `main@4fbb75a`,
+    run 50885528560: all eleven variants passed (NERT default, OPENCV_DNN, four
+    KServe configurations, ONNX Runtime, LibTorch CPU, LibTensorFlow, TensorRT,
+    OpenVINO).
+  - `neuriplo` workflow_dispatch with `full_matrix=true` on `main@3e032f0`,
+    run 50885522892: 53 jobs passed and the cache-prune job skipped because
+    dispatch is not a push; full backend, sanitizer, Werror, clang-tidy, C ABI,
+    NERT, TensorRT, LibTensorFlow GPU, ExecuTorch, OpenCV compatibility, and
+    Windows builds all passed.
 - The `full-ci` label exists on `neuriplo`, `neuriplo-tasks`,
   `neuriplo-infer`, `neuriplo-kserve-client`, and `neuriplo-kserve-runtime`.
 - Only `neuriplo-infer/scripts/publish_github_release.sh` dispatches platform

@@ -2,8 +2,9 @@
 
 Use this when changing or triggering CI in the Tier 1 core repositories
 ([`neuriplo`](https://github.com/neuriplo/neuriplo),
-[`neuriplo-tasks`](https://github.com/neuriplo/neuriplo-tasks), and
-[`neuriplo-infer`](https://github.com/neuriplo/neuriplo-infer)).
+[`neuriplo-tasks`](https://github.com/neuriplo/neuriplo-tasks),
+[`neuriplo-infer`](https://github.com/neuriplo/neuriplo-infer), and
+[`neuriplo-ui`](https://github.com/neuriplo/neuriplo-ui)).
 
 ## Goal
 
@@ -21,8 +22,9 @@ cancelling release builds.
 
 1. Open or update a pull request against `main`.
    - The workflow runs the fast gate: lightweight checks and the default CPU
-     build/test for `neuriplo` and `neuriplo-infer`, and the build/lint gate
-     for `neuriplo-tasks`.
+     build/test for `neuriplo` and `neuriplo-infer`, the build/lint gate for
+     `neuriplo-tasks`, and the checks plus browser/unit test gate for
+     `neuriplo-ui`.
    - Documentation-only changes are ignored by path filters.
    - Adding a label other than `full-ci` starts no fast or extended jobs.
 
@@ -43,6 +45,7 @@ cancelling release builds.
    ```bash
    gh workflow run ci.yml --repo neuriplo/neuriplo -f full_matrix=true
    gh workflow run ci.yml --repo neuriplo/neuriplo-infer -f full_matrix=true
+   gh workflow run ci.yml --repo neuriplo/neuriplo-ui -f full_matrix=true
    gh workflow run lint.yml --repo neuriplo/neuriplo-tasks -f full_matrix=true
    ```
    Set `full_matrix=false` to run only the fast gate.
@@ -73,13 +76,15 @@ cancelling release builds.
    - `neuriplo-infer`: `scripts/ci/ci_matrix.json` and
      `scripts/ci/ci_matrix.py` select the single fast NERT variant or all
      eleven extended variants.
+   - `neuriplo-ui`: checks, typecheck, build, unit tests, and browser E2E stay
+     fast; the six-backend Docker installer smoke matrix is extended.
    - Tier 2, Tier 3, and Tier 4 repositories keep their existing lightweight
      checks; only the `full-ci` label is provisioned on Tier 2 repositories
      for future extended hooks.
 
 7. Create or refresh the label on Tier 1 and Tier 2 repositories:
    ```bash
-   for repo in neuriplo neuriplo-tasks neuriplo-infer \
+   for repo in neuriplo neuriplo-tasks neuriplo-infer neuriplo-ui \
      neuriplo-kserve-client neuriplo-kserve-runtime; do
      gh label create full-ci --repo "neuriplo/$repo" \
        --color D93F0B \

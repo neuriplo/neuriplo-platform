@@ -12,7 +12,7 @@ edit this file manually.
 | neuriplo | neuriplo | `v0.11.5` | `b0fa9ae3` | `nert v0.2.0` |
 | nert | neuriplo | `v0.2.0` | `a5d42608` | - |
 | neuriplo-infer | neuriplo | `v0.13.1` | `b7940892` | `neuriplo-tasks v0.9.0`, `neuriplo v0.11.5`, `neuriplo-kserve-client v0.4.0`, `videocapture v0.6.1` |
-| neuriplo-ui | neuriplo | branch `main` | `a1ea3519` | - |
+| neuriplo-ui | neuriplo | branch `main` | `d856541d` | - |
 | neuriplo-kserve-client | neuriplo | `v0.4.0` | `b9b154db` | - |
 | neuriplo-kserve-runtime | neuriplo | `v0.4.1` | `fe8bb853` | `neuriplo-tasks v0.8.2`, `neuriplo v0.10.0` |
 | neuriplo-track | neuriplo | branch `main` | `5baa68fb` | `neuriplo-tasks v0.8.5`, `neuriplo v0.11.3` |
