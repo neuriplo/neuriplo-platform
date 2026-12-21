@@ -259,7 +259,7 @@ def execute_cutover(org: str, repo_dir: Path, target: RepoMigrationTarget, info:
                         "--no-ff",
                         "origin/develop",
                         "-m",
-                        "chore(repo): merge develop into master prior to main cutover (ADR 0016)",
+                        "chore(repo): merge develop into master prior to main cutover (ADR 0016) [skip ci]",
                         "-m",
                         "Co-authored-by: Opencode via DeepSeek V4.1 Flash <agent@opencode.ai>",
                     ],
