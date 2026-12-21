@@ -31,7 +31,7 @@ repository_sources:
     owner: operator-ui-layer
     visibility: public
     track: branch
-    branch: master
+    branch: main
   neuriplo-kserve-client:
     owner: kserve-protocol-client-layer
     visibility: public
@@ -42,7 +42,7 @@ repository_sources:
     owner: tracking-application-layer
     visibility: public
     track: branch
-    branch: master
+    branch: main
   videocapture:
     owner: video-io
     visibility: public
@@ -85,8 +85,8 @@ repositories:
     owner: operator-ui-layer
     visibility: public
     version: wip
-    ref: d8f56f0088b6171d820f2180e6c5842c6e7f1136
-    source: branch:master
+    ref: f6765eaa19a1395f4cbcb25f49f5e217c81d3505
+    source: branch:main
   neuriplo-kserve-client:
     owner: kserve-protocol-client-layer
     visibility: public
@@ -106,8 +106,8 @@ repositories:
     owner: tracking-application-layer
     visibility: public
     version: wip
-    ref: fb6eb7012d7694ae2a4c65955647c2429c0d98ff
-    source: branch:master
+    ref: 5baa68fb924a1696094df209aeb5134375199557
+    source: branch:main
     depends_on:
       neuriplo-tasks: v0.8.5
       neuriplo: v0.11.3
