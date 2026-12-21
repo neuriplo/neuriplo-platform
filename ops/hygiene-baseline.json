@@ -13,7 +13,6 @@
   "neuriplo-kserve-runtime:<branches>: legacy branch 'develop' still exists",
   "neuriplo-kserve-runtime:<branches>: legacy branch 'master' still exists",
   "neuriplo-kserve-runtime:<settings>: default_branch is 'master', expected 'main'",
-  "neuriplo-platform:.windsurfrules: redundant agent instructions file (standardize on AGENTS.md)",
   "neuriplo-tasks:<branches>: legacy branch 'develop' still exists",
   "neuriplo-tasks:<branches>: legacy branch 'master' still exists",
   "neuriplo-tasks:<settings>: default_branch is 'master', expected 'main'",
