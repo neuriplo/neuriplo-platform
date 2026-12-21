@@ -85,7 +85,7 @@ repositories:
     owner: operator-ui-layer
     visibility: public
     version: wip
-    ref: f6765eaa19a1395f4cbcb25f49f5e217c81d3505
+    ref: a1ea3519647f2daaeb2a39eba04b3e5acafa6585
     source: branch:main
   neuriplo-kserve-client:
     owner: kserve-protocol-client-layer
