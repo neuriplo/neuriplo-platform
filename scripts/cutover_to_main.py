@@ -93,29 +93,53 @@ def scan_workflow_refs(repo_dir: Path, git_ref: str) -> list[str]:
     return hits
 
 
-def tag_reachability_blockers(repo_dir: Path, refs: list[str]) -> list[str]:
+def platform_referenced_tags() -> set[str]:
+    platform_versions = Path(__file__).resolve().parents[1] / "versions.yaml"
+    if not platform_versions.is_file():
+        return set()
+    text = platform_versions.read_text(encoding="utf-8", errors="replace")
+    return set(re.findall(r"\bv\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?\b", text))
+
+
+def tag_reachability_blockers(
+    repo_dir: Path, refs: list[str], referenced: set[str]
+) -> tuple[list[str], list[str]]:
     blockers: list[str] = []
-    tags = run(
-        ["git", "for-each-ref", "--format=%(refname:short)", "refs/tags/v*"],
-        cwd=repo_dir,
-        check=False,
-    ).stdout.splitlines()
-    for tag in tags:
-        commit = run(["git", "rev-parse", f"{tag}^{{commit}}"], cwd=repo_dir, check=False)
-        if commit.returncode != 0:
+    notes: list[str] = []
+    ls_remote = run(["git", "ls-remote", "--tags", "origin"], cwd=repo_dir, check=False)
+    if ls_remote.returncode != 0:
+        return ["Could not list remote tags"], notes
+    plain: dict[str, str] = {}
+    peeled: dict[str, str] = {}
+    for line in ls_remote.stdout.splitlines():
+        parts = line.split("\t", 1)
+        if len(parts) != 2 or not parts[1].startswith("refs/tags/v"):
             continue
-        sha = commit.stdout.strip()
+        sha, ref = parts
+        name = ref[len("refs/tags/"):]
+        if name.endswith("^{}"):
+            peeled[name[:-3]] = sha
+        else:
+            plain[name] = sha
+    for tag, sha in sorted(plain.items()):
+        commit_sha = peeled.get(tag, sha)
         reachable = False
         for ref in refs:
             if not ref:
                 continue
-            check = run(["git", "merge-base", "--is-ancestor", sha, ref], cwd=repo_dir, check=False)
+            check = run(["git", "merge-base", "--is-ancestor", commit_sha, ref], cwd=repo_dir, check=False)
             if check.returncode == 0:
                 reachable = True
                 break
         if not reachable:
-            blockers.append(f"Tag {tag} ({sha[:8]}) is not reachable from {', '.join(refs)}")
-    return blockers
+            if tag in referenced:
+                blockers.append(f"Referenced tag {tag} ({commit_sha[:8]}) is not reachable from {', '.join(refs)}")
+            else:
+                notes.append(
+                    f"Historical tag {tag} ({commit_sha[:8]}) is not reachable from {', '.join(refs)} "
+                    "(preserved as a tag ref)"
+                )
+    return blockers, notes
 
 
 def preflight_repo(org: str, repo_dir: Path, target: RepoMigrationTarget) -> dict[str, object]:
@@ -132,7 +156,11 @@ def preflight_repo(org: str, repo_dir: Path, target: RepoMigrationTarget) -> dic
     if status.stdout.strip():
         blockers.append("Working tree is dirty (commit or stash local changes first)")
 
-    run(["git", "fetch", "origin", "--prune", "--tags"], cwd=repo_dir)
+    fetch = run(["git", "fetch", "origin", "--prune", "--tags", "--force"], cwd=repo_dir, check=False)
+    if fetch.returncode != 0:
+        blockers.append(f"git fetch origin failed: {(fetch.stderr or fetch.stdout).strip()}")
+        info["ok"] = False
+        return info
 
     meta = gh_json([f"repos/{org}/{target.repo}"])
     assert isinstance(meta, dict)
@@ -181,10 +209,13 @@ def preflight_repo(org: str, repo_dir: Path, target: RepoMigrationTarget) -> dic
 
     if has_master:
         refs_for_tags = ["origin/master"] + (["origin/develop"] if has_develop else [])
-        tag_blockers = tag_reachability_blockers(repo_dir, refs_for_tags)
+        tag_blockers, tag_notes = tag_reachability_blockers(
+            repo_dir, refs_for_tags, platform_referenced_tags()
+        )
         blockers.extend(tag_blockers)
+        notes.extend(tag_notes)
         if not tag_blockers:
-            notes.append("All fetched v* tags are reachable from master/develop")
+            notes.append("All platform-referenced v* tags are reachable from master/develop")
 
     if has_develop:
         prs = gh_json([f"repos/{org}/{target.repo}/pulls?state=open&base=develop&per_page=100"])
