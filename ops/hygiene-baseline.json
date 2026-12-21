@@ -1,6 +1,4 @@
 [
-  "nert:<branches>: legacy branch 'develop' still exists",
-  "nert:README.md:245: disallowed legacy reference 'olibartfast/neuriplo'",
   "neuriplo-infer:<branches>: legacy branch 'develop' still exists",
   "neuriplo-infer:<branches>: legacy branch 'master' still exists",
   "neuriplo-infer:<settings>: default_branch is 'master', expected 'main'",
@@ -38,10 +36,6 @@
   "neuriplo-tasks:docs/Versioning.md:83: disallowed legacy reference 'olibartfast/neuriplo-tasks'",
   "neuriplo-tasks:docs/Versioning.md:98: disallowed legacy reference 'olibartfast/neuriplo-tasks'",
   "neuriplo-tasks:docs/batch_processing.md:6: disallowed legacy reference 'olibartfast/neuriplo-infer'",
-  "neuriplo-track:<branches>: legacy branch 'master' still exists",
-  "neuriplo-track:<settings>: default_branch is 'master', expected 'main'",
-  "neuriplo-ui:<branches>: legacy branch 'master' still exists",
-  "neuriplo-ui:<settings>: default_branch is 'master', expected 'main'",
   "neuriplo:<branches>: legacy branch 'develop' still exists",
   "neuriplo:<branches>: legacy branch 'master' still exists",
   "neuriplo:<settings>: default_branch is 'master', expected 'main'"
