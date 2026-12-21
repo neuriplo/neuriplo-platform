@@ -12,6 +12,12 @@
 - Generate `ops/hygiene-baseline.json` from the current organization state.
 - Add `.github/workflows/org-hygiene.yml`.
 
+## Task Group 3: Safe Cutover Tooling
+
+- Add `scripts/cutover_to_main.py` driven by `ops/hygiene-baseline.json` with
+  dry-run preflight, safe execute, and guarded `--delete-develop`.
+- Keep branch migration execution separate from this packet's initial gate.
+
 ## Verification
 
 - Run `scripts/check_platform.py`.

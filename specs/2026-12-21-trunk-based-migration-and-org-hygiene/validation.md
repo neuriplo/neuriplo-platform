@@ -12,6 +12,7 @@
 - Confirm the baseline lists current legacy branches, default-branch drift,
   redundant agent instruction files, and legacy `olibartfast/` references.
 - Confirm the ADR index and MkDocs navigation include ADR 0016.
+- `scripts/cutover_to_main.py --all` dry-run reports merge and workflow blockers before any branch mutation.
 
 ## Definition of Done
 

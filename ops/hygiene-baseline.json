@@ -45,6 +45,5 @@
   "neuriplo-ui:<settings>: default_branch is 'master', expected 'main'",
   "neuriplo:<branches>: legacy branch 'develop' still exists",
   "neuriplo:<branches>: legacy branch 'master' still exists",
-  "neuriplo:<settings>: default_branch is 'master', expected 'main'",
-  "neuriplo:GEMINI.md: redundant agent instructions file (standardize on AGENTS.md)"
+  "neuriplo:<settings>: default_branch is 'master', expected 'main'"
 ]
