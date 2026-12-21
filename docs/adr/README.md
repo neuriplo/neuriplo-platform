@@ -24,3 +24,4 @@ Use [0000-template.md](0000-template.md) for new records.
 - [0014 Generic profiles with executor-neutral scheduling](0014-generic-profiles-executor-neutral-scheduling.md)
 - [0015 Derive release facts and freeze compatibility sets](0015-derived-release-matrix.md)
 - [0016 Adopt trunk-based development on main and explicit repository service tiers](0016-adopt-trunk-based-development-and-repo-tiers.md)
+- [0017 Keep repository boundaries after the consolidation audit](0017-keep-repository-boundaries-after-consolidation-audit.md)

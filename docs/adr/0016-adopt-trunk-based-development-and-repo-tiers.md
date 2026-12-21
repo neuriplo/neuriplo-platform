@@ -67,7 +67,7 @@ file.
 | Tier | Repositories | Branch and release policy | CI policy |
 |---|---|---|---|
 | Tier 1 - Active Core | `neuriplo-platform`, `neuriplo-infer`, `neuriplo-tasks`, `neuriplo`, `neuriplo-ui` | Trunk on `main`; active release train; tracked in `versions.yaml` | Fast default gate on every PR; full backend matrix on `full-ci` label, release tags, or schedule |
-| Tier 2 - Serving and Protocol | `neuriplo-kserve-client`, `neuriplo-kserve-runtime` | Trunk on `main`; batched releases on protocol or runtime milestones; candidate for consolidation | Protocol and smoke CI on PR; E2E runtime matrix on release or label |
+| Tier 2 - Serving and Protocol | `neuriplo-kserve-client`, `neuriplo-kserve-runtime` | Trunk on `main`; batched releases on protocol or runtime milestones; remain separate after consolidation audit (ADR 0017) | Protocol and smoke CI on PR; E2E runtime matrix on release or label |
 | Tier 3 - Frozen Foundation | `nert`, `olibartfast/videocapture` | Contract-locked; maintenance and bugfix only; zero unsolicited features | Contract and correctness regression suite on every pin bump in `neuriplo` or `neuriplo-infer` |
 | Tier 4 - Experimental or Showcase | `neuriplo-track`, `neuriplo-ros` | Excluded from the platform release train and `compatibility_sets`; explicit maturity notice in `README.md` | Minimal build or lint check, or manual or weekly workflow only |
 
