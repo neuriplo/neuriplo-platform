@@ -1,24 +1,20 @@
 branch_policy:
-  integration_branch: develop
-  release_branch: master
+  default_branch: main
   normal_work_targets:
-    - develop
+    - main
     - feat/*
     - feature/*
-  release_work_targets:
-    - master
   sibling_repositories:
     - neuriplo-tasks
     - neuriplo
     - neuriplo-infer
     - neuriplo-kserve-client
     - neuriplo-kserve-runtime
-    - videocapture
   non_gitflow_sibling_repositories:
     neuriplo-ui:
-      default_branch: master
+      default_branch: main
       normal_changes_must_target:
-        - master
+        - main
         - feat/*
         - feature/*
     nert:
@@ -27,13 +23,31 @@ branch_policy:
         - main
         - feat/*
         - feature/*
+    neuriplo-track:
+      default_branch: main
+      normal_changes_must_target:
+        - main
+        - feat/*
+        - feature/*
+    neuriplo-ros:
+      default_branch: main
+      normal_changes_must_target:
+        - main
+        - feat/*
+        - feature/*
+  external_repositories:
+    videocapture:
+      github_org: olibartfast
+      branch_model: gitflow
+      default_branch: master
+      integration_branch: develop
   sibling_rules:
     normal_changes_must_target:
-      - develop
+      - main
       - feat/*
       - feature/*
-    master_is_release_only: true
-    direct_master_changes_allowed: false
+    trunk_based: true
+    direct_main_changes_allowed: false
   platform_default_branch: main
 
 automation_policy:

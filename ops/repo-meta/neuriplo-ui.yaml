@@ -4,7 +4,7 @@ role: operator-ui-layer
 tier: tier-1-core
 primary_role: ui-agent
 default_branches:
-  default: master
+  default: main
 
 dependencies:
   - neuriplo-infer

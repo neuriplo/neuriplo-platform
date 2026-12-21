@@ -78,27 +78,22 @@ not the subject.
 
 ## Commit & Pull Request Guidelines
 
-Use concise imperative commit subjects, matching existing history, for example `Add local inference smoke integration test`. Keep platform-only changes on `main`.
+Use concise imperative commit subjects, matching existing history, for example `Add local inference smoke integration test`.
 
-**C++ coding components** (`neuriplo-tasks`, `neuriplo`, `neuriplo-infer`,
-`neuriplo-kserve-client`, `neuriplo-kserve-runtime`, `videocapture`) must follow
-Gitflow before commit, push, or PR: normal work targets `develop`, `feat/*`, or
-`feature/*`; `master` is release-only. See `.agents/rules/always-apply.md`
-and `ops/policies.yaml`.
+All `neuriplo` repositories standardize on trunk-based development on `main`
+(ADR 0016): short-lived branches (`feat/*`, `fix/*`, `chore/*`) merge into
+`main` via PR, and releases are cut by tagging verified commits on `main`.
+See `.agents/rules/always-apply.md` and `ops/policies.yaml`.
 
-**Browser coding component** (`neuriplo-ui`) currently uses `master` as its
-integration branch and may use `feat/*` or `feature/*` branches. Its `master`
-branch is not governed by the C++ release-only rule. Validate it with its own
-Node.js and browser test commands before commit, push, or PR.
+External `videocapture` remains under `olibartfast` with its own Gitflow branch
+policy until a separate consolidation decision is made.
 
-**Experimental runtime component** (`nert`) is recorded in `ops/policies.yaml`
-with `main` as its default branch; it is a single-branch repository where work
-lands on `main`, and it is not governed by the C++ release-only rule. Validate it with its own CMake and
-ctest commands before commit, push, or PR.
+Validate each coding component with its own toolchain before commit, push, or
+PR (`nert`: CMake and ctest; `neuriplo-ui`: Node.js and browser checks; other
+repos: their documented build and test commands).
 
-**neuriplo-platform** is the document/architecture orchestrator. Gitflow is not
-mandatory here; work normally lands on `main`. Do not apply sibling
-`develop`/`master` branch rules to this repo.
+**neuriplo-platform** is the document/architecture orchestrator; work lands on
+`main` and must pass `scripts/check_platform.py`.
 
 PRs should describe changed docs/contracts, affected repos, validation output, and any follow-up required. Use `ops/PR_EVIDENCE_TEMPLATE.md` for cross-repo maintenance work.
 

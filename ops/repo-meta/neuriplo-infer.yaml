@@ -3,8 +3,7 @@ repo_root: ../neuriplo-infer
 role: local-application-layer
 tier: tier-1-core
 default_branches:
-  integration: develop
-  release: master
+  default: main
 
 dependencies:
   - neuriplo-tasks

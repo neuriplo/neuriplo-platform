@@ -152,32 +152,34 @@ def validate_policies(errors: list[str]) -> None:
     policies = load_yaml(ROOT / "ops" / "policies.yaml")
     branch_policy = policies.get("branch_policy", {})
     normal_targets = set(branch_policy.get("normal_work_targets", []))
-    release_targets = set(branch_policy.get("release_work_targets", []))
     sibling_repos = set(branch_policy.get("sibling_repositories", []))
     non_gitflow_repos = branch_policy.get("non_gitflow_sibling_repositories", {})
+    external_repos = branch_policy.get("external_repositories", {})
     sibling_rules = branch_policy.get("sibling_rules", {})
 
-    expected_normal = {"develop", "feat/*", "feature/*"}
+    expected_normal = {"main", "feat/*", "feature/*"}
+    if branch_policy.get("default_branch") != "main":
+        fail(errors, "branch_policy.default_branch must be main")
     if normal_targets != expected_normal:
         fail(errors, f"normal_work_targets must be {sorted(expected_normal)}, got {sorted(normal_targets)}")
-    if release_targets != {"master"}:
-        fail(errors, f"release_work_targets must be ['master'], got {sorted(release_targets)}")
-    if not sibling_rules.get("master_is_release_only"):
-        fail(errors, "sibling_rules.master_is_release_only must be true")
-    if sibling_rules.get("direct_master_changes_allowed"):
-        fail(errors, "sibling_rules.direct_master_changes_allowed must be false")
+    if sibling_rules.get("trunk_based") is not True:
+        fail(errors, "sibling_rules.trunk_based must be true")
+    if sibling_rules.get("direct_main_changes_allowed"):
+        fail(errors, "sibling_rules.direct_main_changes_allowed must be false")
 
-    overlap = sibling_repos & set(non_gitflow_repos)
+    overlap = (sibling_repos & set(non_gitflow_repos)) | (sibling_repos & set(external_repos)) | (
+        set(non_gitflow_repos) & set(external_repos)
+    )
     if overlap:
-        fail(errors, f"repositories cannot be both Gitflow and non-Gitflow siblings: {', '.join(sorted(overlap))}")
+        fail(errors, f"repositories cannot be in multiple branch-policy groups: {', '.join(sorted(overlap))}")
 
     for repo, meta in non_gitflow_repos.items():
         default_branch = meta.get("default_branch")
         allowed_targets = set(meta.get("normal_changes_must_target", []))
-        if not default_branch:
-            fail(errors, f"{repo}: non-Gitflow policy requires default_branch")
-        if default_branch not in allowed_targets:
-            fail(errors, f"{repo}: default branch {default_branch} must be an allowed normal target")
+        if default_branch != "main":
+            fail(errors, f"{repo}: default_branch must be main")
+        if "main" not in allowed_targets:
+            fail(errors, f"{repo}: main must be an allowed normal target")
 
 
 def validate_required_docs(errors: list[str]) -> None:
@@ -244,17 +246,10 @@ def validate_repo_meta(errors: list[str]) -> None:
         repo_root = meta.get("repo_root")
         if not repo_root:
             fail(errors, f"{repo}: repo_root is required")
-        if repo in sibling_repos:
-            branches = meta.get("default_branches", {})
-            if branches.get("integration") != "develop":
-                fail(errors, f"{repo}: integration branch must be develop")
-            if branches.get("release") != "master":
-                fail(errors, f"{repo}: release branch must be master")
-        if repo in non_gitflow_repos:
-            expected_default = non_gitflow_repos[repo].get("default_branch")
+        if repo in sibling_repos or repo in non_gitflow_repos:
             actual_default = meta.get("default_branches", {}).get("default")
-            if actual_default != expected_default:
-                fail(errors, f"{repo}: default branch must be {expected_default}")
+            if actual_default != "main":
+                fail(errors, f"{repo}: default branch must be main")
 
     extra_meta = {
         path.stem for path in (ROOT / "ops" / "repo-meta").glob("*.yaml")

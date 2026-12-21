@@ -1,7 +1,6 @@
 cluster:
   name: neuriplo-platform
-  integration_branch: develop
-  release_branch: master
+  default_branch: main
   source_of_truth:
     architecture_control_plane: neuriplo-platform
     task_contracts: neuriplo-tasks

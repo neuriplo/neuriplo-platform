@@ -76,10 +76,10 @@ For every major platform change:
 4. Add tests in the owning repository and integration coverage here.
 5. Update contracts, examples, and the version matrix.
 
-This repo follows a `main`-branch workflow. The six C++ sibling repos use
-Gitflow (`develop` for normal work, `master` for releases). `neuriplo-ui`
-currently uses `master` for integration and may use short-lived `feat/*` or
-`feature/*` branches. `nert` is a non-Gitflow, single-branch repository: work lands on `main`.
+This repo follows trunk-based development on `main`. All `neuriplo` sibling
+repos now use `main` as their integration and default branch, with releases
+tagged on `main` (ADR 0016). External `videocapture` remains under
+`olibartfast` with its own branch policy.
 
 ## Validation
 

@@ -62,4 +62,4 @@ behavior changes.
 - All affected consumers are updated.
 - No forbidden semantic drift was introduced.
 - Compatibility evidence is recorded.
-- Implementation PRs target `develop`; platform-only docs may target `main`.
+- Implementation PRs target `main`; platform docs also target `main`.

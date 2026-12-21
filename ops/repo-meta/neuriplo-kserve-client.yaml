@@ -4,8 +4,7 @@ role: kserve-protocol-client-layer
 tier: tier-2-serving
 primary_role: client-agent
 default_branches:
-  integration: develop
-  release: master
+  default: main
 
 # Backend-agnostic: carries raw little-endian tensor bytes, so it depends on no
 # neuriplo sibling. External-only build deps (nlohmann_json; optional gRPC/

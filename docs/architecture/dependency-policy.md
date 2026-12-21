@@ -81,16 +81,14 @@ released repos. `nert` is also released (`v0.2.0`) but remains experimental.
 
 ## Branch Policy
 
-Sibling implementation repositories follow Gitflow:
+All `neuriplo` implementation repositories use trunk-based development on `main`:
 
-- normal work targets `develop`, `feat/*`, or `feature/*`
-- `master` is release-only
-- direct changes to `master` are not allowed
+- normal work targets `main`, `feat/*`, or `feature/*`
+- releases are cut by tagging verified commits on `main`
+- direct changes to `main` are not allowed outside documented migration steps
 
-`neuriplo-ui` uses `master` and `nert` uses `main`; both are listed separately
-from the C++ Gitflow siblings in `ops/policies.yaml`.
-
-`neuriplo-platform` currently uses `main` for platform documentation and metadata.
+External `videocapture` remains under `olibartfast` with Gitflow and is listed
+separately in `ops/policies.yaml`. `neuriplo-platform` also uses `main`.
 
 ## Dependency Change Workflow
 
@@ -98,7 +96,7 @@ For cross-repository dependency changes:
 
 1. Identify the owning repository for the changed contract or dependency.
 2. Update implementation and repo-local tests in the owning repository first.
-3. Update downstream consumers on `develop` or a feature branch.
+3. Update downstream consumers on `main` or a feature branch.
 4. Update `neuriplo-platform` contracts, runbooks, and `versions.yaml` when the
    ecosystem compatibility surface changes.
 5. Record major boundary or compatibility decisions as ADRs.

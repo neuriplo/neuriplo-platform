@@ -40,6 +40,9 @@ LEGACY_ALLOWLIST_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"olibartfast/videocapture\b"),
     re.compile(r"olibartfast/tritonic\b"),
     re.compile(r"olibartfast/rf-detr-cpp-inference\b"),
+    re.compile(r"olibartfast/deepstream-infer\b"),
+    re.compile(r"olibartfast/gpu-perf-lab\b"),
+    re.compile(r"olibartfast/depth-anything-3-cpp-inference\b"),
     re.compile(r"olibartfast\.ninja\b"),
 )
 

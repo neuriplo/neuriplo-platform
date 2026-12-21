@@ -22,7 +22,7 @@ tracked files.
   operator inventory; its stdout stays local and is never committed.
 - Docker usable by the job user on every build worker. The base
   `Dockerfile.<backend>` files live in the `neuriplo` repo; a job
-  clones them at a pinned `develop` commit, so no source is copied by
+  clones them at a pinned commit on `main`, so no source is copied by
   hand.
 
 ## Procedure

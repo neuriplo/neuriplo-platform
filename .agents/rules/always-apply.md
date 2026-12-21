@@ -1,51 +1,36 @@
-# Gitflow Workflow
+# Trunk-Based Workflow
 
-Follow the Gitflow model from Atlassian's Gitflow tutorial for **coding
-implementation repositories** only. Map branch names using `ops/policies.yaml`.
-
-Reference: https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow
+All repositories in the `neuriplo` organization standardize on trunk-based
+development with `main` as the single integration and default branch. See
+`docs/adr/0016-adopt-trunk-based-development-and-repo-tiers.md` and
+`ops/policies.yaml`.
 
 ## Scope
 
-**Mandatory Gitflow** applies to coding components:
+Applies to every `neuriplo` repository, including coding components
+(`neuriplo-tasks`, `neuriplo`, `neuriplo-infer`, `neuriplo-kserve-client`,
+`neuriplo-kserve-runtime`, `nert`, `neuriplo-ui`, `neuriplo-track`,
+`neuriplo-ros`) and the `neuriplo-platform` control plane.
 
-- `neuriplo-tasks`
-- `neuriplo`
-- `neuriplo-infer`
-- `neuriplo-kserve-client`
-- `neuriplo-kserve-runtime`
-- `videocapture`
+Exception: `videocapture` remains external under `olibartfast` with its own
+Gitflow branch policy until a separate consolidation decision is made.
 
-**Not mandatory** for `neuriplo-platform`. It is the document and architecture
-orchestrator (control plane), not a coding/runtime repo. Platform work normally
-lands on `main`; Gitflow `develop` / `master` / release / hotfix branches do
-not apply there.
+## Branch Roles
 
-**Not currently mandatory** for `neuriplo-ui`. The browser operator interface
-uses `master` as its integration branch and may use short-lived `feat/*` or
-`feature/*` branches. Its `master` branch is not release-only.
+| Role | Branch |
+|------|--------|
+| Integration and default | `main` |
+| Short-lived feature/fix work | `feat/*`, `fix/*`, `chore/*` branched from `main` |
+| Optional historical maintenance | `release/vX.Y` created only for a targeted patch after `main` has advanced incompatibly |
 
-**Not mandatory** for `nert`. It is a non-Gitflow, single-branch repository:
-its default branch is `main`, and work lands on `main`.
+## Required Flow
 
-## Branch Roles (C++ Gitflow repos only)
-
-| Gitflow role | Branch |
-|--------------|--------|
-| Production / release history | `master` |
-| Integration | `develop` |
-| Feature work | `feat/*`, `feature/*` from `develop` |
-| Release prep | `release/*` from `develop` |
-| Production hotfix | `hotfix/*` from `master` |
-
-## Required Flow (C++ Gitflow repos)
-
-1. **Features**: branch from `develop`, merge back to `develop` only. Never merge
-   feature work directly into `master`.
-2. **Releases**: branch `release/*` from `develop`; when ready, merge into both
-   `master` and `develop`; tag the release on `master`.
-3. **Hotfixes**: branch from `master`; merge into both `master` and `develop`
-   when complete; tag on `master`.
+1. Branch from `main` for feature or fix work.
+2. Open a PR targeting `main`; keep changes small and reviewable.
+3. Releases are cut by tagging a verified commit on `main` (`vX.Y.Z`).
+4. Delete finished topic branches locally and on `origin`.
+5. Never push normal work directly to `main` when a PR flow is available; never
+   force-push `main`.
 
 ## Agent Commit Signing
 
@@ -56,42 +41,20 @@ with any real GitHub user profile.
 
 ## Before Commit, Push, or PR
 
-### C++ Gitflow repos (mandatory)
-
-1. Confirm the current branch matches the change type (feature / release / hotfix).
-2. Confirm the target branch is allowed:
-   - normal work -> `develop` (or `feat/*` / `feature/*`)
-   - release / hotfix -> `master` via release/hotfix flow only
-3. Never push normal development work directly to `master`.
-4. Never force-push to `master`.
-5. Run owning-repo validation (build/tests) before commit.
-6. Only commit or push when the user explicitly asks.
-7. Include `Co-Authored-By` agent/model trailer in commit body (see Agent Commit Signing above).
-
-### neuriplo-platform (orchestrator)
-
-1. Normal work targets `main` (direct commit or short-lived branch -> PR to `main`).
-2. Do not apply sibling Gitflow branch naming or `develop`/`master` rules here.
-3. Run `scripts/check_platform.py` before commit.
-4. Never force-push to `main`.
-5. Only commit or push when the user explicitly asks.
-6. Include `Co-Authored-By` agent/model trailer in commit body (see Agent Commit Signing above).
-
-### neuriplo-ui (browser coding repo)
-
-1. Normal work targets `master`, `feat/*`, or `feature/*`.
-2. Run the repository's Node.js unit, build, and browser checks before commit.
-3. Never force-push to `master`.
+1. Confirm the current branch matches the change type and targets `main`.
+2. Run owning-repository validation (build/tests/format) before commit, push,
+   or PR.
+3. Never force-push `main`.
 4. Only commit or push when the user explicitly asks.
-5. Include `Co-Authored-By` agent/model trailer in the commit body.
+5. Include the `Co-Authored-By` agent/model trailer in the commit body.
 
-## Default Commands (C++ Gitflow repo feature work)
+## Default Commands
 
 ```bash
-git checkout develop
-git pull origin develop
+git checkout main
+git pull origin main
 git checkout -b feat/short-description
 # work, validate, commit
 git push -u origin feat/short-description
-# open PR -> develop
+# open PR -> main
 ```
