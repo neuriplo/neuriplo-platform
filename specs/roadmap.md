@@ -26,7 +26,8 @@ advance what evidence closes it.
 
 | Packet | State |
 |---|---|
-| [2026-12-21-trunk-based-migration-and-org-hygiene](2026-12-21-trunk-based-migration-and-org-hygiene/requirements.md) | Complete (2026-12-21). ADR 0016 standardizes trunk-based `main` and service tiers; org-hygiene baseline gate active with 48 known debt items. |
+| [2026-12-21-two-speed-ci](2026-12-21-two-speed-ci/requirements.md) | Complete (2026-12-21). Fast default PR/main gate with extended matrix gated by `full-ci` label, `v*` tags, active weekly schedule, or manual dispatch. |
+| [2026-12-21-trunk-based-migration-and-org-hygiene](2026-12-21-trunk-based-migration-and-org-hygiene/requirements.md) | Complete (2026-12-21). ADR 0016 standardizes trunk-based `main` and service tiers; org-hygiene baseline gate active with 0 known debt items. |
 | [2026-12-19-derived-release-matrix](2026-12-19-derived-release-matrix/requirements.md) | Complete (2026-12-19). Current release facts derive from repository tags and versions.env; compatibility sets are frozen at attested versions; Release Intake regenerates via auto-merge PR. |
 | [2026-12-19-github-organization-migration](2026-12-19-github-organization-migration/requirements.md) | Complete (2026-12-19). Repositories consolidated under the `neuriplo` GitHub organization with per-repo organization overrides for unmoved repos, org profile, Pages docs site, and roadmap project. |
 | [2026-10-29-heterogeneous-scheduler-placement](2026-10-29-heterogeneous-scheduler-placement/requirements.md) | Complete (2026-10-29). Generic profiles, executor-neutral job/evidence contract (Slurm first), Windows native-runner profile, SDK cache limits, on-demand policy, privacy rule. Group 5 (first executor runs) deferred to an operator-scheduled session. |

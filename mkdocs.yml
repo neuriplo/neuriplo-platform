@@ -83,6 +83,7 @@ nav:
       - Runbooks:
           - Bump Cross-Repo Version: ops/runbooks/bump-cross-repo-version.md
           - CI Triage: ops/runbooks/ci-triage.md
+          - Two-Speed CI: ops/runbooks/two-speed-ci.md
           - Cross-Repo API Migration: ops/runbooks/cross-repo-api-migration.md
           - Debug Serving Failure: ops/runbooks/debug-serving-failure.md
           - Faster Compilation: ops/runbooks/faster-compilation.md
