@@ -74,7 +74,7 @@ repositories:
     owner: local-application-layer
     visibility: public
     version: v0.13.2
-    ref: ef1774a69cff290e5bdb11c85acef1dcbc02d2c7
+    ref: 12d302e36be3799c611ab17598eecdb3ff0e0fbd
     source: tag
     depends_on:
       neuriplo-tasks: v0.10.0
