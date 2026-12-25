@@ -8,10 +8,10 @@ edit this file manually.
 
 | Repository | Organization | Tracked ref | Commit | Builds against |
 |---|---|---|---|---|
-| neuriplo-tasks | neuriplo | `v0.9.0` | `be8cf002` | - |
+| neuriplo-tasks | neuriplo | `v0.10.0` | `abfe2c20` | - |
 | neuriplo | neuriplo | `v0.11.5` | `b0fa9ae3` | `nert v0.2.0` |
 | nert | neuriplo | `v0.2.0` | `a5d42608` | - |
-| neuriplo-infer | neuriplo | `v0.13.1` | `b7940892` | `neuriplo-tasks v0.9.0`, `neuriplo v0.11.5`, `neuriplo-kserve-client v0.4.0`, `videocapture v0.6.1` |
+| neuriplo-infer | neuriplo | `v0.13.2` | `ef1774a6` | `neuriplo-tasks v0.10.0`, `neuriplo v0.11.5`, `neuriplo-kserve-client v0.4.0`, `videocapture v0.6.1` |
 | neuriplo-ui | neuriplo | branch `main` | `d856541d` | - |
 | neuriplo-kserve-client | neuriplo | `v0.4.0` | `b9b154db` | - |
 | neuriplo-kserve-runtime | neuriplo | `v0.4.1` | `fe8bb853` | `neuriplo-tasks v0.8.2`, `neuriplo v0.10.0` |
@@ -23,7 +23,7 @@ edit this file manually.
 | Consumer | neuriplo-tasks | neuriplo | nert | neuriplo-kserve-client | videocapture |
 |---|---|---|---|---|---|
 | neuriplo | - | - | `v0.2.0` | - | - |
-| neuriplo-infer | `v0.9.0` | `v0.11.5` | - | `v0.4.0` | `v0.6.1` |
+| neuriplo-infer | `v0.10.0` | `v0.11.5` | - | `v0.4.0` | `v0.6.1` |
 | neuriplo-kserve-runtime | `v0.8.2` | `v0.10.0` | - | - | - |
 | neuriplo-track | `v0.8.5` | `v0.11.3` | - | - | - |
 
@@ -34,10 +34,10 @@ Current releases above may be newer; drift is shown for comparison only.
 
 | Set | Status | Frozen pins | Current release drift |
 |---|---|---|---|
-| rfdetr-keypoint-pose-followup | superseded | `neuriplo-tasks v0.5.0`, `neuriplo v0.8.0`, `neuriplo-infer v0.8.0`, `neuriplo-kserve-client v0.4.0`, `neuriplo-kserve-runtime v0.3.2`, `videocapture v0.3.0` | `neuriplo-tasks v0.5.0 -> v0.9.0`, `neuriplo v0.8.0 -> v0.11.5`, `neuriplo-infer v0.8.0 -> v0.13.1`, `neuriplo-kserve-runtime v0.3.2 -> v0.4.1`, `videocapture v0.3.0 -> v0.6.1` |
-| ecdet-kserve-litert-followup | draft | `neuriplo-tasks v0.5.0`, `neuriplo v0.8.0`, `neuriplo-infer v0.8.0`, `neuriplo-kserve-client v0.4.0`, `neuriplo-kserve-runtime v0.3.2`, `videocapture v0.3.0` | `neuriplo-tasks v0.5.0 -> v0.9.0`, `neuriplo v0.8.0 -> v0.11.5`, `neuriplo-infer v0.8.0 -> v0.13.1`, `neuriplo-kserve-runtime v0.3.2 -> v0.4.1`, `videocapture v0.3.0 -> v0.6.1` |
-| opencv-boundary-v060 | active | `neuriplo-tasks v0.6.0`, `neuriplo v0.8.0`, `neuriplo-infer v0.9.0`, `neuriplo-kserve-client v0.4.0`, `neuriplo-kserve-runtime v0.3.2`, `videocapture v0.3.0` | `neuriplo-tasks v0.6.0 -> v0.9.0`, `neuriplo v0.8.0 -> v0.11.5`, `neuriplo-infer v0.9.0 -> v0.13.1`, `neuriplo-kserve-runtime v0.3.2 -> v0.4.1`, `videocapture v0.3.0 -> v0.6.1` |
-| kserve-encoded-image-v040 | active | `neuriplo-tasks v0.8.2`, `neuriplo v0.10.0`, `neuriplo-infer v0.10.3`, `neuriplo-kserve-client v0.4.0`, `neuriplo-kserve-runtime v0.4.0`, `videocapture v0.6.0` | `neuriplo-tasks v0.8.2 -> v0.9.0`, `neuriplo v0.10.0 -> v0.11.5`, `neuriplo-infer v0.10.3 -> v0.13.1`, `neuriplo-kserve-runtime v0.4.0 -> v0.4.1`, `videocapture v0.6.0 -> v0.6.1` |
-| infer-v0112-opencv-release | draft | `neuriplo-tasks v0.8.2`, `neuriplo v0.11.1`, `neuriplo-infer v0.11.2`, `neuriplo-kserve-client v0.4.0`, `videocapture v0.6.1` | `neuriplo-tasks v0.8.2 -> v0.9.0`, `neuriplo v0.11.1 -> v0.11.5`, `neuriplo-infer v0.11.2 -> v0.13.1` |
-| infer-v0116-torchscript-contract | draft | `neuriplo-tasks v0.8.4`, `neuriplo v0.11.3`, `neuriplo-infer v0.11.6`, `neuriplo-kserve-client v0.4.0`, `neuriplo-kserve-runtime v0.4.0`, `videocapture v0.6.1` | `neuriplo-tasks v0.8.4 -> v0.9.0`, `neuriplo v0.11.3 -> v0.11.5`, `neuriplo-infer v0.11.6 -> v0.13.1`, `neuriplo-kserve-runtime v0.4.0 -> v0.4.1` |
-| infer-v0117-nert-default | draft | `neuriplo-tasks v0.8.5`, `neuriplo v0.11.3`, `neuriplo-infer v0.11.7`, `neuriplo-kserve-client v0.4.0`, `neuriplo-kserve-runtime v0.4.0`, `videocapture v0.6.1` | `neuriplo-tasks v0.8.5 -> v0.9.0`, `neuriplo v0.11.3 -> v0.11.5`, `neuriplo-infer v0.11.7 -> v0.13.1`, `neuriplo-kserve-runtime v0.4.0 -> v0.4.1` |
+| rfdetr-keypoint-pose-followup | superseded | `neuriplo-tasks v0.5.0`, `neuriplo v0.8.0`, `neuriplo-infer v0.8.0`, `neuriplo-kserve-client v0.4.0`, `neuriplo-kserve-runtime v0.3.2`, `videocapture v0.3.0` | `neuriplo-tasks v0.5.0 -> v0.10.0`, `neuriplo v0.8.0 -> v0.11.5`, `neuriplo-infer v0.8.0 -> v0.13.2`, `neuriplo-kserve-runtime v0.3.2 -> v0.4.1`, `videocapture v0.3.0 -> v0.6.1` |
+| ecdet-kserve-litert-followup | draft | `neuriplo-tasks v0.5.0`, `neuriplo v0.8.0`, `neuriplo-infer v0.8.0`, `neuriplo-kserve-client v0.4.0`, `neuriplo-kserve-runtime v0.3.2`, `videocapture v0.3.0` | `neuriplo-tasks v0.5.0 -> v0.10.0`, `neuriplo v0.8.0 -> v0.11.5`, `neuriplo-infer v0.8.0 -> v0.13.2`, `neuriplo-kserve-runtime v0.3.2 -> v0.4.1`, `videocapture v0.3.0 -> v0.6.1` |
+| opencv-boundary-v060 | active | `neuriplo-tasks v0.6.0`, `neuriplo v0.8.0`, `neuriplo-infer v0.9.0`, `neuriplo-kserve-client v0.4.0`, `neuriplo-kserve-runtime v0.3.2`, `videocapture v0.3.0` | `neuriplo-tasks v0.6.0 -> v0.10.0`, `neuriplo v0.8.0 -> v0.11.5`, `neuriplo-infer v0.9.0 -> v0.13.2`, `neuriplo-kserve-runtime v0.3.2 -> v0.4.1`, `videocapture v0.3.0 -> v0.6.1` |
+| kserve-encoded-image-v040 | active | `neuriplo-tasks v0.8.2`, `neuriplo v0.10.0`, `neuriplo-infer v0.10.3`, `neuriplo-kserve-client v0.4.0`, `neuriplo-kserve-runtime v0.4.0`, `videocapture v0.6.0` | `neuriplo-tasks v0.8.2 -> v0.10.0`, `neuriplo v0.10.0 -> v0.11.5`, `neuriplo-infer v0.10.3 -> v0.13.2`, `neuriplo-kserve-runtime v0.4.0 -> v0.4.1`, `videocapture v0.6.0 -> v0.6.1` |
+| infer-v0112-opencv-release | draft | `neuriplo-tasks v0.8.2`, `neuriplo v0.11.1`, `neuriplo-infer v0.11.2`, `neuriplo-kserve-client v0.4.0`, `videocapture v0.6.1` | `neuriplo-tasks v0.8.2 -> v0.10.0`, `neuriplo v0.11.1 -> v0.11.5`, `neuriplo-infer v0.11.2 -> v0.13.2` |
+| infer-v0116-torchscript-contract | draft | `neuriplo-tasks v0.8.4`, `neuriplo v0.11.3`, `neuriplo-infer v0.11.6`, `neuriplo-kserve-client v0.4.0`, `neuriplo-kserve-runtime v0.4.0`, `videocapture v0.6.1` | `neuriplo-tasks v0.8.4 -> v0.10.0`, `neuriplo v0.11.3 -> v0.11.5`, `neuriplo-infer v0.11.6 -> v0.13.2`, `neuriplo-kserve-runtime v0.4.0 -> v0.4.1` |
+| infer-v0117-nert-default | draft | `neuriplo-tasks v0.8.5`, `neuriplo v0.11.3`, `neuriplo-infer v0.11.7`, `neuriplo-kserve-client v0.4.0`, `neuriplo-kserve-runtime v0.4.0`, `videocapture v0.6.1` | `neuriplo-tasks v0.8.5 -> v0.10.0`, `neuriplo v0.11.3 -> v0.11.5`, `neuriplo-infer v0.11.7 -> v0.13.2`, `neuriplo-kserve-runtime v0.4.0 -> v0.4.1` |
