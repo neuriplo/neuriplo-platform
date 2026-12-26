@@ -53,8 +53,8 @@ repositories:
   neuriplo-tasks:
     owner: domain-task-layer
     visibility: public
-    version: v0.10.0
-    ref: abfe2c2098dbbe60a4cd3268ac619853881633e4
+    version: v0.10.1
+    ref: 36eeacaee53373de4995421bf5a32146b9dbf263
     source: tag
   neuriplo:
     owner: backend-abstraction-layer
@@ -73,11 +73,11 @@ repositories:
   neuriplo-infer:
     owner: local-application-layer
     visibility: public
-    version: v0.13.2
-    ref: 12d302e36be3799c611ab17598eecdb3ff0e0fbd
+    version: v0.13.3
+    ref: da55b871f5c2b3f78092f730ecff4be09f943e94
     source: tag
     depends_on:
-      neuriplo-tasks: v0.10.0
+      neuriplo-tasks: v0.10.1
       neuriplo: v0.11.5
       neuriplo-kserve-client: v0.4.0
       videocapture: v0.6.1
@@ -265,5 +265,25 @@ compatibility_sets:
       neuriplo-infer: v0.11.7
       neuriplo-kserve-client: v0.4.0
       neuriplo-kserve-runtime: v0.4.0
+      videocapture: v0.6.1
+    benchmark_baselines: []
+  - name: infer-v0133-matchanything
+    status: draft
+    notes:
+    - neuriplo-tasks v0.10.1 adds the verified MatchAnything (EfficientLoFTR) decoder to the existing
+      keypoint-matching task; neuriplo-infer v0.13.3 advertises `matchanything` and pins v0.10.1 with synced
+      generated model-type documentation.
+    - 'CPU ONNX Runtime 1.28.0 e2e: 596 Capitol matches at score > 0.25, 261 at > 0.5, rendered output
+      inspected; evidence: https://github.com/neuriplo/neuriplo-infer/blob/v0.13.3/docs/evidence/ort-matchanything-2026-12-26.json.'
+    - neuriplo-infer v0.13.3 release PR CI (149/149 app tests in the local ORT build) and Release Guard passed;
+      neuriplo-tasks v0.10.1 release CI passed.
+    - 'Draft: only CPU ONNX Runtime was exercised; NERT, OpenCV DNN, TensorRT, OpenVINO, other MatchAnything
+      backbones (e.g. RoMa), and dynamic-resolution exports remain unverified.'
+    repositories:
+      neuriplo-tasks: v0.10.1
+      neuriplo: v0.11.5
+      neuriplo-infer: v0.13.3
+      neuriplo-kserve-client: v0.4.0
+      neuriplo-kserve-runtime: v0.4.1
       videocapture: v0.6.1
     benchmark_baselines: []
