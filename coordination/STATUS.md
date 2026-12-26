@@ -1,6 +1,6 @@
 # Ensemble status board
 
-Last updated: 2026-11-11
+Last updated: 2026-12-26
 
 ## Lanes
 
@@ -134,6 +134,15 @@ neuriplo-ui: `master` head is `db77010` (2026-11-01); the platform pins
 is a human-owned pin change.
 
 ## Recently landed
+
+- **Release refresh 2026-12-26**:
+  [neuriplo-tasks](https://github.com/neuriplo/neuriplo-tasks) v0.10.1 and
+  [neuriplo-infer](https://github.com/neuriplo/neuriplo-infer) v0.13.3 are
+  pinned by release commit in `versions.yaml`. Tasks v0.10.1 adds the verified
+  MatchAnything EfficientLoFTR decoder under existing keypoint matching; infer
+  v0.13.3 pins it, syncs generated model docs, and advertises `matchanything`.
+  New draft set `infer-v0133-matchanything`; CPU ORT evidence recorded in the
+  infer repo at `docs/evidence/ort-matchanything-2026-12-26.json`.
 
 - **Release refresh 2026-11-09**:
   [neuriplo-tasks](https://github.com/neuriplo/neuriplo-tasks) v0.8.5,
