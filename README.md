@@ -4,6 +4,12 @@ Architecture control plane for a GPU-first AI inference serving ecosystem.
 
 Browsable documentation: <https://neuriplo.github.io/neuriplo-platform/>.
 
+> **Always use tagged releases when they exist.** Consume or pin component
+> repositories at the release tags recorded in [`versions.yaml`](versions.yaml)
+> and the [release matrix](docs/architecture/release-matrix.md). For a
+> repository that has not been tagged yet, use the tracked branch and exact
+> commit recorded there; never substitute another branch tip or feature branch.
+
 Neuriplo Platform validates cross-repository compatibility between:
 
 - task contracts
