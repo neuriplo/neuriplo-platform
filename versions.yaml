@@ -53,8 +53,8 @@ repositories:
   neuriplo-tasks:
     owner: domain-task-layer
     visibility: public
-    version: v0.10.1
-    ref: 36eeacaee53373de4995421bf5a32146b9dbf263
+    version: v0.11.0
+    ref: 180c62c35133aa4922538d669bdb35657ba1527c
     source: tag
   neuriplo:
     owner: backend-abstraction-layer
@@ -73,11 +73,11 @@ repositories:
   neuriplo-infer:
     owner: local-application-layer
     visibility: public
-    version: v0.13.3
-    ref: da55b871f5c2b3f78092f730ecff4be09f943e94
+    version: v0.14.0
+    ref: b7ef19b99014eb5894ea62ea35f1394b914fd8ab
     source: tag
     depends_on:
-      neuriplo-tasks: v0.10.1
+      neuriplo-tasks: v0.11.0
       neuriplo: v0.11.5
       neuriplo-kserve-client: v0.4.0
       videocapture: v0.6.1
